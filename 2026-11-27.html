@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技术研发日报 2026-11-27</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --muted:#5b6573;
+  --line:#e3e7ec; --accent:#2f6feb; --accent-soft:#eaf1ff;
+  --shadow:0 1px 3px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.05);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.3px}
+h2{font-size:19px;margin:0;padding:0 0 12px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;margin:24px 0 10px;color:#30363d}
+.wrap>header{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
+.subtitle{color:var(--muted);font-size:12.5px;margin:0}
+.note{color:var(--muted);font-size:12px;margin:12px 0 0;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
+.hl{background:linear-gradient(180deg,#f0f6ff,#ffffff);border:1px solid #cfe0ff}
+.hl h2{border-bottom-color:#cfe0ff}
+ol.takeaways{margin:16px 0 0;padding-left:22px}
+ol.takeaways li{margin:9px 0}
+ol.takeaways li::marker{color:var(--accent);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f7f9fb;color:#3b444f;font-weight:600;white-space:nowrap;font-size:12.5px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fafbfd}
+td a{color:var(--accent);text-decoration:none;white-space:nowrap}
+td a:hover{text-decoration:underline}
+code{background:#f0f2f5;border-radius:4px;padding:1px 5px;font-size:12px;color:#b3306a}
+.tag{display:inline-block;font-size:11px;font-weight:600;line-height:1.5;
+  padding:1px 8px;border-radius:20px;white-space:nowrap;margin:1px 3px 1px 0}
+.tag-ai{background:#efe9ff;color:#6d3fd4}
+.tag-bigdata{background:#e6f0ff;color:#1d5fcb}
+.tag-cloud{background:#e2f5f4;color:#0e7c74}
+.tag-java{background:#ffede1;color:#c2571a}
+.tag-rust{background:#fbe9e7;color:#b23a2b}
+.tag-linux{background:#fff3d6;color:#9a6700}
+.tag-other{background:#eef1f4;color:#57606a}
+.stars{color:#b23a2b;font-weight:600}
+.sources{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+.sources p{margin:0}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
+@media(max-width:760px){
+  .wrap{padding:16px 12px 40px}
+  .card,header{padding:16px}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  h1{font-size:22px}
+}
+@media print{
+  body{background:#fff}.card,header{box-shadow:none;break-inside:avoid}
+  td a{color:#1f2328}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>技术研发日报 2026-11-27</h1>
+</header>
+<p class="note">数据源：GitHub Trending（daily + Rust/Java/Go/Python/C/TypeScript 分语言页）、Hacker News front_page API、leijuan（linux_china）、Brendan Gregg 站、InfoQ 中文/英文、微博技术检索、WebSearch 补充。x.com 需登录无法自动抓取，已用上述源等价覆盖社区热点；微博页面直连受限，技术条目通过站内检索获取。</p>
+<section class="card hl"><h2>今日最值得看</h2>
+<ol class="takeaways">
+<li><strong>HN 双主线：AI 能力跃迁与安全事件同时登顶</strong>：Scott Aaronson「正在发生之事的量级」1981 分/1810 评论居首；1Password 披露 2026-11 安全事件 1632 分/704 评论；AMD 专用 llama.cpp 分支 279 分、OpenAI 疑似进入成本控制模式 266 分同日在榜。</li>
+<li><strong>Anthropic 上市后股价跌破发行价约 31%，Claude Code 核心班底被 OpenAI 收割</strong>：桌面版创建者 Anthony Morris、产品负责人 Cat Wu 等离职加入 OpenAI；同日 SAP 被曝拟裁至少 1 万岗位押注「AI 优先」，企业软件龙头从「用 AI 提效」转向「以 AI 重组组织」。</li>
+<li><strong>算力与网络基建政策同日落地</strong>：工信部等三部门印发《新一代通信网建设实施方案》（2030 建成、适时启动 6G、建设全国统一算力监测调度平台）；商务部等八部门推动云计算/大模型服务出海；英伟达暂停向东南亚四国交付 AI 服务器，标普将其列入负面观察。</li>
+<li><strong>Agent 从「能不能用」转向「怎么治理、怎么交付」</strong>：Snowflake CoCo 升级为可自主长时运行的云端智能体；Uber 开源 AI 智能体全生命周期安全治理框架；Vercel 上线跨人与编码智能体的任务协调 Board；Google AQuA 开源用于诊断生产环境智能体故障。</li>
+<li><strong>GitHub Agent/Skills 继续霸榜</strong>：Claude-BugHunter +1597★ 断层第一（85 技能/16 命令/681 份披露报告模式），firecrawl +1046★、diagram-design +955★、autoclip +774★、last30days-skill +759★；Go 榜 multica +173★，Rust 榜 rustdesk +174★、Antigravity-Manager +158★、dbx +117★。</li>
+</ol>
+<hr>
+</section>
+<section class="card "><h2>一、GitHub 热门</h2>
+<h3>1.1 综合日榜 Top 15（daily，按今日新增★降序）</h3>
+<table><thead><tr>
+<th>项目</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>今日★</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>elementalsouls/Claude-BugHunter</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>Claude Code 漏洞挖掘/红队技能包：85 技能、16 斜杠命令、681 份披露报告模式（Python）</td>
+<td><span class="stars">+1597</span></td>
+<td><a href="https://github.com/elementalsouls/Claude-BugHunter">链接</a></td>
+</tr>
+<tr>
+<td>firecrawl/firecrawl</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>Agent 知识基础设施：搜索/抓取/550+ 数据源统一 API（TypeScript）</td>
+<td><span class="stars">+1046</span></td>
+<td><a href="https://github.com/firecrawl/firecrawl">链接</a></td>
+</tr>
+<tr>
+<td>cathrynlavery/diagram-design</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>面向编码 Agent 的编辑级图表设计，52 种类型、自包含 HTML+SVG（HTML）</td>
+<td><span class="stars">+955</span></td>
+<td><a href="https://github.com/cathrynlavery/diagram-design">链接</a></td>
+</tr>
+<tr>
+<td>XiaoYouChR/Ghost-Downloader-3</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>下载器集大成者，多站点网络资源下载（Python）</td>
+<td><span class="stars">+889</span></td>
+<td><a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">链接</a></td>
+</tr>
+<tr>
+<td>obra/superpowers</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>Agent Skills 框架与软件开发方法论（Shell）</td>
+<td><span class="stars">+854</span></td>
+<td><a href="https://github.com/obra/superpowers">链接</a></td>
+</tr>
+<tr>
+<td>zhouxiaoka/autoclip</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>开源 AI 视频剪辑桌面工具，长视频自动切短视频并生成字幕/封面（Python）</td>
+<td><span class="stars">+774</span></td>
+<td><a href="https://github.com/zhouxiaoka/autoclip">链接</a></td>
+</tr>
+<tr>
+<td>mvanhorn/last30days-skill</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>跨 Reddit/X/YouTube/HN/Polymarket 检索并综合作答的 skill（Python）</td>
+<td><span class="stars">+759</span></td>
+<td><a href="https://github.com/mvanhorn/last30days-skill">链接</a></td>
+</tr>
+<tr>
+<td>HKUDS/CLI-Anything</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>把任意软件改造成 Agent-Native 的 CLI 工具集（Python）</td>
+<td><span class="stars">+746</span></td>
+<td><a href="https://github.com/HKUDS/CLI-Anything">链接</a></td>
+</tr>
+<tr>
+<td>jingyaogong/minimind</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>两小时从零训练 64M 大模型（Python）</td>
+<td><span class="stars">+702</span></td>
+<td><a href="https://github.com/jingyaogong/minimind">链接</a></td>
+</tr>
+<tr>
+<td>mjmirza/app-store-compliance</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>App Store/Google Play 拒审规避手册（125 种模式、117 项合规截止日）（Shell）</td>
+<td><span class="stars">+562</span></td>
+<td><a href="https://github.com/mjmirza/app-store-compliance">链接</a></td>
+</tr>
+<tr>
+<td>toeverything/AFFiNE</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>开源下一代知识库，融合规划/整理/创作（TypeScript）</td>
+<td><span class="stars">+525</span></td>
+<td><a href="https://github.com/toeverything/AFFiNE">链接</a></td>
+</tr>
+<tr>
+<td>google-labs-code/stitch-skills</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>配套 Stitch MCP 的 Agent Skills 库，兼容主流编码 Agent（TypeScript）</td>
+<td><span class="stars">+309</span></td>
+<td><a href="https://github.com/google-labs-code/stitch-skills">链接</a></td>
+</tr>
+<tr>
+<td>cursor/plugins</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>Cursor 插件规范与官方插件集（TypeScript）</td>
+<td><span class="stars">+270</span></td>
+<td><a href="https://github.com/cursor/plugins">链接</a></td>
+</tr>
+<tr>
+<td>openvinotoolkit/openvino</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">性能</span></td>
+<td>OpenVINO 开源 AI 推理优化与部署工具包（C++）</td>
+<td><span class="stars">+176</span></td>
+<td><a href="https://github.com/openvinotoolkit/openvino">链接</a></td>
+</tr>
+<tr>
+<td>nginx/nginx</td>
+<td><span class="tag tag-linux">Linux</span><span class="tag tag-other">性能</span></td>
+<td>NGINX 开源官方仓库（C）</td>
+<td><span class="stars">+150</span></td>
+<td><a href="https://github.com/nginx/nginx">链接</a></td>
+</tr>
+</tbody></table>
+<h3>1.2 分语言榜补充（各取当日新增★ Top 5，已对综合日榜去重）</h3>
+<table><thead><tr>
+<th>项目</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>今日★</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Rust</strong> · rustdesk/rustdesk</td>
+<td><span class="tag tag-rust">Rust</span></td>
+<td>开源远程桌面，可自托管替代 TeamViewer</td>
+<td><span class="stars">+174</span></td>
+<td><a href="https://github.com/rustdesk/rustdesk">链接</a></td>
+</tr>
+<tr>
+<td><strong>Rust</strong> · lbjlaq/Antigravity-Manager</td>
+<td><span class="tag tag-rust">Rust</span><span class="tag tag-ai">AI</span></td>
+<td>Antigravity 账号管理与一键切换（Tauri v2 + React）</td>
+<td><span class="stars">+158</span></td>
+<td><a href="https://github.com/lbjlaq/Antigravity-Manager">链接</a></td>
+</tr>
+<tr>
+<td><strong>Rust</strong> · t8y2/dbx</td>
+<td><span class="tag tag-rust">Rust</span><span class="tag tag-bigdata">大数据</span></td>
+<td>25MB 轻量跨平台数据库客户端，支持 100+ 数据库，内置 AI 与 MCP</td>
+<td><span class="stars">+117</span></td>
+<td><a href="https://github.com/t8y2/dbx">链接</a></td>
+</tr>
+<tr>
+<td><strong>Rust</strong> · rtk-ai/rtk</td>
+<td><span class="tag tag-rust">Rust</span><span class="tag tag-other">性能</span></td>
+<td>CLI 代理，常规开发命令 LLM token 消耗降 60–90%，单二进制零依赖</td>
+<td><span class="stars">+112</span></td>
+<td><a href="https://github.com/rtk-ai/rtk">链接</a></td>
+</tr>
+<tr>
+<td><strong>Rust</strong> · janhq/jan</td>
+<td><span class="tag tag-rust">Rust</span><span class="tag tag-ai">AI</span></td>
+<td>100% 本地离线运行的开源 ChatGPT 替代品</td>
+<td><span class="stars">+74</span></td>
+<td><a href="https://github.com/janhq/jan">链接</a></td>
+</tr>
+<tr>
+<td><strong>Java</strong> · keycloak/keycloak</td>
+<td><span class="tag tag-java">Java</span></td>
+<td>面向现代应用的开源身份与访问管理</td>
+<td><span class="stars">+13</span></td>
+<td><a href="https://github.com/keycloak/keycloak">链接</a></td>
+</tr>
+<tr>
+<td><strong>Java</strong> · dbeaver/dbeaver</td>
+<td><span class="tag tag-java">Java</span><span class="tag tag-bigdata">大数据</span></td>
+<td>免费通用数据库工具与 SQL 客户端</td>
+<td><span class="stars">+9</span></td>
+<td><a href="https://github.com/dbeaver/dbeaver">链接</a></td>
+</tr>
+<tr>
+<td><strong>Java</strong> · openjdk/jdk</td>
+<td><span class="tag tag-java">Java</span></td>
+<td>OpenJDK 主线开发仓库</td>
+<td><span class="stars">+7</span></td>
+<td><a href="https://github.com/openjdk/jdk">链接</a></td>
+</tr>
+<tr>
+<td><strong>Java</strong> · opensearch-project/OpenSearch</td>
+<td><span class="tag tag-java">Java</span><span class="tag tag-bigdata">大数据</span></td>
+<td>开源分布式 RESTful 搜索引擎</td>
+<td><span class="stars">+6</span></td>
+<td><a href="https://github.com/opensearch-project/OpenSearch">链接</a></td>
+</tr>
+<tr>
+<td><strong>Java</strong> · microsoft/copilot-sdk</td>
+<td><span class="tag tag-java">Java</span><span class="tag tag-ai">AI</span></td>
+<td>把 GitHub Copilot Agent 集成进应用的多平台 SDK</td>
+<td><span class="stars">+3</span></td>
+<td><a href="https://github.com/microsoft/copilot-sdk">链接</a></td>
+</tr>
+<tr>
+<td><strong>Go</strong> · multica-ai/multica</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>人与 AI 智能体协同的开源可自托管任务看板</td>
+<td><span class="stars">+173</span></td>
+<td><a href="https://github.com/multica-ai/multica">链接</a></td>
+</tr>
+<tr>
+<td><strong>Go</strong> · Tencent/LoopForge</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>自托管 coding-agent 交付工作流，编排 CodeBuddy/Codex/Claude Code</td>
+<td><span class="stars">+97</span></td>
+<td><a href="https://github.com/Tencent/LoopForge">链接</a></td>
+</tr>
+<tr>
+<td><strong>Go</strong> · getarcaneapp/arcane</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>现代 Docker 管理平台</td>
+<td><span class="stars">+95</span></td>
+<td><a href="https://github.com/getarcaneapp/arcane">链接</a></td>
+</tr>
+<tr>
+<td><strong>Go</strong> · vxcontrol/pentagi</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>全自主 AI 智能体系统，执行复杂渗透测试任务</td>
+<td><span class="stars">+65</span></td>
+<td><a href="https://github.com/vxcontrol/pentagi">链接</a></td>
+</tr>
+<tr>
+<td><strong>Go</strong> · gastownhall/beads</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>给编码智能体加装「记忆升级」</td>
+<td><span class="stars">+59</span></td>
+<td><a href="https://github.com/gastownhall/beads">链接</a></td>
+</tr>
+<tr>
+<td><strong>C</strong> · LiberNT/LiberNT</td>
+<td><span class="tag tag-linux">Linux</span></td>
+<td>免费的 Windows 兼容操作系统</td>
+<td><span class="stars">+53</span></td>
+<td><a href="https://github.com/LiberNT/LiberNT">链接</a></td>
+</tr>
+<tr>
+<td><strong>C</strong> · semgrep/semgrep</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>轻量静态分析，用类源代码模式查 bug 变体</td>
+<td><span class="stars">+35</span></td>
+<td><a href="https://github.com/semgrep/semgrep">链接</a></td>
+</tr>
+<tr>
+<td><strong>C</strong> · meta/zstd</td>
+<td><span class="tag tag-other">其他</span><span class="tag tag-other">性能</span></td>
+<td>Zstandard 实时压缩算法</td>
+<td><span class="stars">+13</span></td>
+<td><a href="https://github.com/meta/zstd">链接</a></td>
+</tr>
+<tr>
+<td><strong>C</strong> · pgvector/pgvector</td>
+<td><span class="tag tag-bigdata">大数据</span></td>
+<td>Postgres 开源向量相似度检索扩展</td>
+<td><span class="stars">+13</span></td>
+<td><a href="https://github.com/pgvector/pgvector">链接</a></td>
+</tr>
+<tr>
+<td><strong>C</strong> · espressif/esp-idf</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>乐鑫 IoT 官方开发框架</td>
+<td><span class="stars">+11</span></td>
+<td><a href="https://github.com/espressif/esp-idf">链接</a></td>
+</tr>
+<tr>
+<td><strong>TypeScript</strong> · bendlang/bend</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>Bend 2：用形式化证明阻断 AI 出错的快速语言（其余前列均与日榜重复）</td>
+<td><span class="stars">+40</span></td>
+<td><a href="https://github.com/bendlang/bend">链接</a></td>
+</tr>
+</tbody></table>
+<p class="note">Python 榜前列全部与综合日榜重复（Claude-BugHunter / CLI-Anything / minimind / last30days-skill / opensre），无新增条目。</p>
+<hr>
+</section>
+<section class="card "><h2>二、Hacker News（front page，按分数取前 15）</h2>
+<table><thead><tr>
+<th>标题</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>分数</th>
+<th>评论</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>Holy shit holy shit holy shit holy shit: The magnitude of what's now happening</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>Scott Aaronson 谈 AI/数学能力跃迁的规模，评论 1810 条</td>
+<td><span class="stars">1981</span></td>
+<td>1810</td>
+<td><a href="https://scottaaronson.blog/?p=10379">链接</a></td>
+</tr>
+<tr>
+<td>1Password Security Incident</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>1Password 披露 2026-11 安全事件，HN 榜第二</td>
+<td><span class="stars">1632</span></td>
+<td>704</td>
+<td><a href="https://1password.com/blog/update-on-nov-2026-security-incident">链接</a></td>
+</tr>
+<tr>
+<td>Tell HN: Happy Thanksgiving</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>感恩节社区闲谈帖</td>
+<td><span class="stars">591</span></td>
+<td>135</td>
+<td><a href="https://news.ycombinator.com/item?id=50655664">链接</a></td>
+</tr>
+<tr>
+<td>Intel One Mono font (2023)</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>英特尔开源等宽字体</td>
+<td><span class="stars">458</span></td>
+<td>237</td>
+<td><a href="https://github.com/intel/intel-one-mono">链接</a></td>
+</tr>
+<tr>
+<td>Nextcloud Office Desktop app</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>Nextcloud 推出桌面版 Office 套件</td>
+<td><span class="stars">396</span></td>
+<td>203</td>
+<td><a href="https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/">链接</a></td>
+</tr>
+<tr>
+<td>AMD-specific fork of llama.cpp</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">性能</span></td>
+<td>面向 AMD GPU 优化的 llama.cpp 分支</td>
+<td><span class="stars">279</span></td>
+<td>66</td>
+<td><a href="https://devnull.land/amd-specific-llama-cpp">链接</a></td>
+</tr>
+<tr>
+<td>AI made self-hosting fun again</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>随笔：AI 让自建服务重新变得有趣</td>
+<td><span class="stars">271</span></td>
+<td>147</td>
+<td><a href="https://janlukas.blog/posts/ai-self-hosting">链接</a></td>
+</tr>
+<tr>
+<td>OpenAI may be in cost control mode</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-cloud">云计算</span></td>
+<td>分析 OpenAI 可能已进入成本控制模式</td>
+<td><span class="stars">266</span></td>
+<td>253</td>
+<td><a href="https://micjm.com/blog/openai-is-in-cost-control-mode/">链接</a></td>
+</tr>
+<tr>
+<td>YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>检测到广告自动重载页面的浏览器脚本</td>
+<td><span class="stars">255</span></td>
+<td>323</td>
+<td><a href="https://github.com/antonpictures/youtube-punisher">链接</a></td>
+</tr>
+<tr>
+<td>Moat: OpenRouter replacement</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>自称 OpenRouter 替代品的模型路由项目</td>
+<td><span class="stars">246</span></td>
+<td>141</td>
+<td><a href="https://commandcode.ai/moat">链接</a></td>
+</tr>
+<tr>
+<td>Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>谷歌让 AI 智能体调用 MCP 服务器，Gmail 那个不能发邮件</td>
+<td><span class="stars">228</span></td>
+<td>202</td>
+<td><a href="https://techstackups.com/articles/google-workspace-ai-agents-mcp/">链接</a></td>
+</tr>
+<tr>
+<td>Kamil Khan Mumtaz: Pakistani architect, admired at home, almost invisible abroad</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>非技术人物特写</td>
+<td><span class="stars">221</span></td>
+<td>44</td>
+<td><a href="https://worksinprogress.co/issue/the-greatest-architect-youve-never-heard-of-is-in-pakistan/">链接</a></td>
+</tr>
+<tr>
+<td>An algebraic quantization of gravity from the null cone</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>量子引力代数量子化预印本（arXiv）</td>
+<td><span class="stars">207</span></td>
+<td>71</td>
+<td><a href="https://arxiv.org/abs/2611.34924">链接</a></td>
+</tr>
+<tr>
+<td>CTO of 'RansomwareHelp' indicted for wire fraud</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>「勒索软件帮助」CTO 被起诉电信欺诈</td>
+<td><span class="stars">204</span></td>
+<td>91</td>
+<td><a href="https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/">链接</a></td>
+</tr>
+<tr>
+<td>Curiosity Is No Solo Act</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>MIT Press 随笔：好奇心不是独角戏</td>
+<td><span class="stars">127</span></td>
+<td>32</td>
+<td><a href="https://thereader.mitpress.mit.edu/curiosity-is-no-solo-act/">链接</a></td>
+</tr>
+</tbody></table>
+<hr>
+</section>
+<section class="card "><h2>三、leijuan 技术博客（linux_china，最新 8 条）</h2>
+<table><thead><tr>
+<th>标题</th>
+<th>日期</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>Tech Weekly 2026-11-22</td>
+<td>11-22</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>本周聚合：Qwen4-Max、PostgreSQL 19、PHP 8.6</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-22-tech-weekly">链接</a></td>
+</tr>
+<tr>
+<td>Kiri: 轻量容器 Runtime</td>
+<td>11-17</td>
+<td><span class="tag tag-linux">Linux</span><span class="tag tag-other">性能</span></td>
+<td>极致性能、内存占用低、兼容 Docker、安全、AI 友好</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-17-kiri">链接</a></td>
+</tr>
+<tr>
+<td>Tech Weekly 2026-11-15</td>
+<td>11-15</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-rust">Rust</span></td>
+<td>本周聚合：llama.cpp 1.0、Rust 1.100.0</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-15-tech-weekly">链接</a></td>
+</tr>
+<tr>
+<td>zawk 0.7 更新：AI 友好，性能提升，标准库函数扩大</td>
+<td>11-11</td>
+<td><span class="tag tag-linux">Linux</span><span class="tag tag-other">性能</span></td>
+<td>附 zawk 编译原理和实现之 Cranelift 篇</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-11-zawk">链接</a></td>
+</tr>
+<tr>
+<td>Tech Weekly 2026-11-08</td>
+<td>11-08</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>本周聚合：FastAPI Cloud、Libghostty 1.0、DeepSeek Super-agent、Technology Radar Vol 35</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-08-tech-weekly">链接</a></td>
+</tr>
+<tr>
+<td>FastAPI Cloud 对外开发</td>
+<td>11-03</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>快速部署你的 FastAPI 应用</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-03-fastapi-cloud">链接</a></td>
+</tr>
+<tr>
+<td>Tech Weekly 2026-11-01</td>
+<td>11-01</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-bigdata">大数据</span></td>
+<td>本周聚合：GPT-6.1 Terra、Ghostty 1.4、Polars 2.1、Kafka 4.4</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-01-tech-weekly">链接</a></td>
+</tr>
+<tr>
+<td>Confluent Kafka Rust Client 1.0</td>
+<td>10-31</td>
+<td><span class="tag tag-rust">Rust</span><span class="tag tag-bigdata">大数据</span></td>
+<td>轻量级 Rust Kafka 客户端，API 友好</td>
+<td><a href="https://leijuan.davao.page/blog/2026-10-31-kafka-rust-client">链接</a></td>
+</tr>
+</tbody></table>
+<p>Brendan Gregg 站近期无更新，最近一篇：Why I joined OpenAI（2026-02-07）。</p>
+<hr>
+</section>
+<section class="card "><h2>四、InfoQ</h2>
+<h3>4.1 InfoQ 中文（近 24 小时重点 10 条，优先 AI / Java / 云计算 / 大数据）</h3>
+<table><thead><tr>
+<th>标题</th>
+<th>方向</th>
+<th>发布时间</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>破发不算最疼，Claude Code 核心班底被 OpenAI 疯狂收割才是：Anthropic 的编程王座悬了？</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>头条</td>
+<td><a href="https://www.infoq.cn/news/z9IwzAY8hP15oDa2VKi6">链接</a></td>
+</tr>
+<tr>
+<td>GLM-5.4 编程能力暴涨、3D 惊艳，但推理变久了？智谱押注双路线：首发 Loop 架构，下一代继续 Scaling</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>编辑精选</td>
+<td><a href="https://www.infoq.cn/article/gXU31yBa9HMEe19PxHVB">链接</a></td>
+</tr>
+<tr>
+<td>「美国大豆包」又发新模型，Neon 接入 Antigravity 后编程解题率升至三倍多</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>热点</td>
+<td><a href="https://www.infoq.cn/article/tDxNggErsJNeb53ZkYeF">链接</a></td>
+</tr>
+<tr>
+<td>TypeScript 改用 Go，Angular 被迫拥抱 Rust：前端编译链越来越「多语言」</td>
+<td><span class="tag tag-rust">Rust</span><span class="tag tag-other">其他</span></td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/7qFCpLgFvMpScsxyX2fF">链接</a></td>
+</tr>
+<tr>
+<td>京东基于 Apache Doris 构建统一湖仓分析引擎，支撑日均百万级查询与 PB 级数据扫描</td>
+<td><span class="tag tag-bigdata">大数据</span></td>
+<td>11-25</td>
+<td><a href="https://www.infoq.cn/article/dcXaJcXchxExJfaxtveD">链接</a></td>
+</tr>
+<tr>
+<td>做了 16 年数据库，蚂蚁 OceanBase 为什么要再造一个 AI 数据平台？</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-ai">AI</span></td>
+<td>11-25</td>
+<td><a href="https://www.infoq.cn/article/2YvROKs0CHz1yR4Wi02o">链接</a></td>
+</tr>
+<tr>
+<td>Snowflake CoCo 再进化：让数据开发进入 Agent 自主执行时代</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-ai">AI</span></td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/vfmBDlfQRRfHq4Jyi5b6">链接</a></td>
+</tr>
+<tr>
+<td>Uber 推出安全 AI 框架：对 AI 智能体进行全生命周期治理</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>19 小时前</td>
+<td><a href="https://www.infoq.cn/article/xA3g2i0VtTZIOVePMedY">链接</a></td>
+</tr>
+<tr>
+<td>谷歌云 Compute Engine API 改用不可变更的日期格式版本</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/htamKOFm9ol5c0htycSK">链接</a></td>
+</tr>
+<tr>
+<td>领英自研 GitOps 引擎替代 Argo CD，用于 Kubernetes 部署</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/bRlUV5HDDY68ocVwWKOk">链接</a></td>
+</tr>
+</tbody></table>
+<p class="note">中文首页「编辑精选」区未逐条标注发布时间，标「近期」；新闻流条目按首页所给小时数/日期标注。同日另有：Netflix 知识图谱做 AI 可观测性（<a href="https://www.infoq.cn/article/lVQK4fTxIJYZL2sZee2O">链接</a>）、谷歌开源 AQuA 智能体故障诊断（<a href="https://www.infoq.cn/article/YAc2TqCHc09kAFF1A7BS">链接</a>）、DocumentDB 1.0 正式发布（<a href="https://www.infoq.cn/article/k2Q7xBBucwOwxVoyq4LG">链接</a>）、Siri AI 开发者预览版（<a href="https://www.infoq.cn/article/j1aQzS6OrB9aDlChCwiQ">链接</a>）。</p>
+<h3>4.2 InfoQ 英文 feed（最新 8 条）</h3>
+<table><thead><tr>
+<th>标题</th>
+<th>方向</th>
+<th>日期</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>DeepMind's Gemini Robotics 2.5 Aims to Make Robots Safer, More Dexterous, and Faster Learners</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>11-25</td>
+<td><a href="https://www.infoq.com/news/2026/11/deepmind-gemini-robotics-2-5/">链接</a></td>
+</tr>
+<tr>
+<td>GitHub Ditches CSS-in-JS for CSS Modules, Reports 55% Faster SSR After Three-Year Migration</td>
+<td><span class="tag tag-other">其他</span><span class="tag tag-other">性能</span></td>
+<td>11-25</td>
+<td><a href="https://www.infoq.com/news/2026/11/github-css-migration/">链接</a></td>
+</tr>
+<tr>
+<td>DoorDash Scales Dispatch 10x While Maintaining 99.99% Peak Availability</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-other">性能</span></td>
+<td>11-25</td>
+<td><a href="https://www.infoq.com/news/2026/11/doordash-dispatch-redesign/">链接</a></td>
+</tr>
+<tr>
+<td>Vercel Launched Experimental Board to Coordinate Tasks Across Humans and Coding Agents</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>11-25</td>
+<td><a href="https://www.infoq.com/news/2026/11/vercel-board-agents/">链接</a></td>
+</tr>
+<tr>
+<td>Presentation: Learning Out Loud (Under Near-Existential Pressure)</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>11-25</td>
+<td><a href="https://www.infoq.com/presentations/ai-engineering-culture/">链接</a></td>
+</tr>
+<tr>
+<td>Rust 1.100 Ships the Never Type After Ten Years and Five Failed Attempts</td>
+<td><span class="tag tag-rust">Rust</span></td>
+<td>11-25</td>
+<td><a href="https://www.infoq.com/news/2026/11/rust-1-100-never-types/">链接</a></td>
+</tr>
+<tr>
+<td>AWS Lambda Doubles Its Timeout to 30 Minutes After Eight Years at 15</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>11-25</td>
+<td><a href="https://www.infoq.com/news/2026/11/aws-lambda-30-minute-timeout/">链接</a></td>
+</tr>
+<tr>
+<td>QCon San Francisco 2026: Automating Spark Upgrades with Codex Agents at OpenAI</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-ai">AI</span></td>
+<td>11-25</td>
+<td><a href="https://www.infoq.com/news/2026/11/openai-spark-fleet/">链接</a></td>
+</tr>
+</tbody></table>
+<hr>
+</section>
+<section class="card "><h2>五、微博技术动态（站内检索，仅收技术相关 1 条）</h2>
+<table><thead><tr>
+<th>标题</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>智谱发布 GLM-5.4 引入循环架构提升推理深度</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>共享权重网络层循环执行，不增加参数量而增加有效计算深度；业内关注按任务难度动态分配算力与循环停止时机尚未突破</td>
+<td><a href="https://weibo.com/ttarticle/p/show?id=2309405369330564464661">链接</a></td>
+</tr>
+</tbody></table>
+<p class="note">当日微博其余命中为 A 股盘前分析、AI 行业投资报告、算力概念股等非技术/财经条目，已剔除；Java 方向微博当日无技术条目，不凑数。</p>
+<hr>
+</section>
+<section class="card "><h2>六、按方向速览</h2>
+<table><thead><tr>
+<th>方向</th>
+<th>重点条目</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="tag tag-ai">AI</span></td>
+<td>Aaronson 谈能力跃迁（HN 1981 分）、Anthropic 股价跌 31% / 核心班底流失、GLM-5.4 Loop 架构、Neon 接入 Antigravity 编程解题率 3 倍、Snowflake CoCo 自主执行、Uber 智能体安全治理、Vercel Board、Google AQuA</td>
+</tr>
+<tr>
+<td><span class="tag tag-bigdata">大数据</span></td>
+<td>京东 Apache Doris 统一湖仓、OceanBase AI 数据平台、DocumentDB 1.0、DoorDash Dispatch 10 倍扩容、dbx / pgvector / polars</td>
+</tr>
+<tr>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>新一代通信网方案（2030/6G/统一算力调度）、云计算与大模型服务出海、英伟达暂停东南亚四国交付、Google Compute Engine API 日期格式版本、领英 GitOps 替 Argo CD、AWS Lambda 30 分钟</td>
+</tr>
+<tr>
+<td><span class="tag tag-java">Java</span></td>
+<td>keycloak +13★、dbeaver +9★、OpenJDK +7★、OpenSearch +6★、copilot-sdk +3★；Java 方向当日无重大技术条目</td>
+</tr>
+<tr>
+<td><span class="tag tag-rust">Rust</span></td>
+<td>Rust 1.100 Never Type、TypeScript 改用 Go / Angular 拥抱 Rust、rustdesk +174★、Antigravity-Manager +158★、dbx +117★、rtk +112★</td>
+</tr>
+<tr>
+<td><span class="tag tag-linux">Linux</span></td>
+<td>NGINX +150★、LiberNT +53★、Linux 下 kiri 轻量容器 Runtime、AMD 专用 llama.cpp 分支、OpenAI×思科 Shirudo eBPF 运行时</td>
+</tr>
+<tr>
+<td><span class="tag tag-other">性能</span></td>
+<td>AMD llama.cpp 分支（HN 279 分）、GitHub CSS Modules 迁移后 SSR +55%、DoorDash 99.99% 峰值可用、OpenVINO +176★、rtk（LLM token −60~90%）、zstd</td>
+</tr>
+<tr>
+<td><span class="tag tag-other">其他</span></td>
+<td>1Password 安全事件（HN 1632 分）、SAP 裁员押注 AI 优先、Intel One Mono 字体、Nextcloud Office Desktop、量子引力代数量子化</td>
+</tr>
+</tbody></table>
+<hr>
+</section>
+<section class="card "><h2>七、重大发布速递</h2>
+<table><thead><tr>
+<th>事件</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>工信部等三部门《新一代通信网建设实施方案》</td>
+<td><span class="tag tag-cloud">云计算</span><span class="tag tag-other">其他</span></td>
+<td>2030 年建成新一代通信网、适时启动 6G，建设全国统一算力监测调度平台，架构向「以 AI 应用为中心」演进</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=MzI0Mjc2NzYzNw==&amp;amp;mid=2247504059&amp;amp;idx=1&amp;amp;sn=ffd2bbd46a65375b7618ae8f8d7bb1f1">链接</a></td>
+</tr>
+<tr>
+<td>商务部等八部门《服务贸易发展「十五五」规划》</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>首次专段提出发展 AI 服务贸易，推动云计算、大模型服务出海，鼓励「技术+产品+服务」一体化方案</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=MzI0Mjc2NzYzNw==&amp;amp;mid=2247504059&amp;amp;idx=1&amp;amp;sn=ffd2bbd46a65375b7618ae8f8d7bb1f1">链接</a></td>
+</tr>
+<tr>
+<td>Snowflake CoCo 云端智能体自主执行</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-ai">AI</span></td>
+<td>安全沙箱内长时无人值守运行，集成子智能体、实时预览与原生 Git，数据开发进入自主执行时代</td>
+<td><a href="https://www.infoq.cn/article/vfmBDlfQRRfHq4Jyi5b6">链接</a></td>
+</tr>
+<tr>
+<td>英伟达暂停向东南亚四国交付 AI 服务器</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>马来西亚、新加坡、泰国、印尼订单暂停，先进芯片出口须先取得许可证；标普将其列入负面观察</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=Mzk3NTQwOTE5NQ==&amp;amp;mid=2247485534&amp;amp;idx=1&amp;amp;sn=7b248c867a86d7e79302ebfd864fa7fa">链接</a></td>
+</tr>
+<tr>
+<td>SAP 拟裁至少 1 万岗位押注「AI 优先」</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>企业软件龙头从「用 AI 提效」转向「以 AI 重组组织」，冲击实施/运维/客服/咨询岗位</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=MjM5NDY2NzIxOA==&amp;amp;mid=2648644173&amp;amp;idx=1&amp;amp;sn=e8f63e32d2e41aa0898b0b402f87a1d3">链接</a></td>
+</tr>
+<tr>
+<td>阿里平头哥推进独立上市 + 2030 云收入 1000 亿美元目标</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>自研芯片已作为全栈 AI 基础，下一代 Qwen 在国产芯片训练、百炼在国产芯片提供推理</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=MzI0Mjc2NzYzNw==&amp;amp;mid=2247504059&amp;amp;idx=1&amp;amp;sn=ffd2bbd46a65375b7618ae8f8d7bb1f1">链接</a></td>
+</tr>
+<tr>
+<td>MiniMax MIM 破译 18 年密码学悬案</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>在 TII McEliece 挑战中恢复 94 个私钥（55 个为全球首次攻克），效率提升 43400 倍</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=MzI0Mjc2NzYzNw==&amp;amp;mid=2247504059&amp;amp;idx=1&amp;amp;sn=ffd2bbd46a65375b7618ae8f8d7bb1f1">链接</a></td>
+</tr>
+<tr>
+<td>腾讯 AI 论文登《Nature》</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>以第一单位发表，AI 从头设计双靶点多肽，为蛋白质结构稳定性提供新方法</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=MzI0Mjc2NzYzNw==&amp;amp;mid=2247504059&amp;amp;idx=1&amp;amp;sn=ffd2bbd46a65375b7618ae8f8d7bb1f1">链接</a></td>
+</tr>
+<tr>
+<td>商汤 SenseNova 6.8 Flash 正式版</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>面向真实工作场景，可直接产出网页、动态海报、演示文稿等可用文件</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=MzYzMjU2Njg5Mg==&amp;amp;mid=2247484372&amp;amp;idx=1&amp;amp;sn=82ecf121bd3e247c59ca236748af526a">链接</a></td>
+</tr>
+<tr>
+<td>OpenAI×思科开源 Shirudo eBPF 运行时</td>
+<td><span class="tag tag-linux">Linux</span><span class="tag tag-other">性能</span></td>
+<td>BSD 许可、预发布，允许 AI 智能体编写签名「盾牌」在系统运行时拦截攻击路径，无需停机</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=MzI0Mjc2NzYzNw==&amp;amp;mid=2247504059&amp;amp;idx=1&amp;amp;sn=ffd2bbd46a65375b7618ae8f8d7bb1f1">链接</a></td>
+</tr>
+<tr>
+<td>Google 开源 gBench 基准测试框架</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>统一数据版本、提示词、运行环境、成本与错误分类，使模型/智能体升级可追溯比较</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=Mzg3MzY2OTk5Mw==&amp;amp;mid=2247490237&amp;amp;idx=1&amp;amp;sn=faf6489767b566cb94c05bb53b9a309a">链接</a></td>
+</tr>
+<tr>
+<td>Tesla AI5 芯片路线：12 倍算力目标</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">性能</span></td>
+<td>目标算力约为 AI4 的 12 倍、内存约 96GB（AI4 约 32GB），计划 2027 年前后量产</td>
+<td><a href="http://mp.weixin.qq.com/s?__biz=Mzg3MzY2OTk5Mw==&amp;amp;mid=2247490237&amp;amp;idx=1&amp;amp;sn=faf6489767b566cb94c05bb53b9a309a">链接</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p class="note">数据源：GitHub Trending · Hacker News · leijuan · Brendan Gregg · InfoQ 中文/英文 · 微博技术检索 · WebSearch 补充。x.com 因强制登录无法自动抓取，已用 Hacker News + InfoQ + GitHub 等价覆盖技术社区热点。</p>
+</section>
+<section class="sources"><p>来源：GitHub Trending / Hacker News / InfoQ / leijuan / Brendan Gregg / 微博技术 · 检索补充：WebSearch</p></section>
+</div>
+</body>
+</html>
