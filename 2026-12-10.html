@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技术研发日报 2026-12-10</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --muted:#5b6573;
+  --line:#e3e7ec; --accent:#2f6feb; --accent-soft:#eaf1ff;
+  --shadow:0 1px 3px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.05);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.3px}
+h2{font-size:19px;margin:0;padding:0 0 12px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;margin:24px 0 10px;color:#30363d}
+.wrap>header{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
+.subtitle{color:var(--muted);font-size:12.5px;margin:0}
+.note{color:var(--muted);font-size:12px;margin:12px 0 0;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
+.hl{background:linear-gradient(180deg,#f0f6ff,#ffffff);border:1px solid #cfe0ff}
+.hl h2{border-bottom-color:#cfe0ff}
+ol.takeaways{margin:16px 0 0;padding-left:22px}
+ol.takeaways li{margin:9px 0}
+ol.takeaways li::marker{color:var(--accent);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f7f9fb;color:#3b444f;font-weight:600;white-space:nowrap;font-size:12.5px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fafbfd}
+td a{color:var(--accent);text-decoration:none;white-space:nowrap}
+td a:hover{text-decoration:underline}
+code{background:#f0f2f5;border-radius:4px;padding:1px 5px;font-size:12px;color:#b3306a}
+.tag{display:inline-block;font-size:11px;font-weight:600;line-height:1.5;
+  padding:1px 8px;border-radius:20px;white-space:nowrap;margin:1px 3px 1px 0}
+.tag-ai{background:#efe9ff;color:#6d3fd4}
+.tag-bigdata{background:#e6f0ff;color:#1d5fcb}
+.tag-cloud{background:#e2f5f4;color:#0e7c74}
+.tag-java{background:#ffede1;color:#c2571a}
+.tag-rust{background:#fbe9e7;color:#b23a2b}
+.tag-linux{background:#fff3d6;color:#9a6700}
+.tag-other{background:#eef1f4;color:#57606a}
+.stars{color:#b23a2b;font-weight:600}
+.sources{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+.sources p{margin:0}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
+@media(max-width:760px){
+  .wrap{padding:16px 12px 40px}
+  .card,header{padding:16px}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+  h1{font-size:22px}
+}
+@media print{
+  body{background:#fff}.card,header{box-shadow:none;break-inside:avoid}
+  td a{color:#1f2328}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>技术研发日报 2026-12-10</h1>
+</header>
+<p class="note">数据源：GitHub Trending（daily + Rust/Java/Go/Python/C/TypeScript 分语言页）、Hacker News front_page API、leijuan（linux_china）、Brendan Gregg 站、InfoQ 中文/英文、微博技术检索、WebSearch 补充。x.com 需登录无法自动抓取，已用上述源等价覆盖社区热点；微博页面直连受限，技术条目通过站内检索获取。</p>
+<section class="card hl"><h2>今日最值得看</h2>
+<ol class="takeaways">
+<li><strong>谷歌把企业 Gemini 智能体全球开放，并首次接入竞品模型</strong>：12-10 凌晨上线，管理员可在同一平台调用 Claude Opus 5.5/Sonnet 5.5，OpenAI 模型下周预览；推出「同事型」子智能体 minis，接入 Gmail/Jira/M365/Salesforce/Slack，可直接查 BigQuery、Databricks、Snowflake。同日阿里成立企业 AI 事业部，平台竞争从「谁的模型强」转向「谁能调度所有强模型」。</li>
+<li><strong>HN 焦点转向 AI 治理与商业动机</strong>：榜首「Why are we taking AI executives seriously?」725 分/684 评论；Dario Amodei 被曝起草美国 AI 法案、批准从 LibGen 下载 500 万本书；密码学政策讨论延续（「互联网需要新锁，别让 NSA 选」704 分、ECC 量子攻击 147 分）。</li>
+<li><strong>本地推理继续霸榜 GitHub</strong>：综合日榜 magnitude +1598★、hindsight +1573★；TypeScript 榜 orca +3020★；C 榜 colibri +203★ 做分层 MoE 推理（热专家 GPU、温专家内存、冷专家 NVMe）。HN 上 Theta 提出直接在神经网络权重上训练基础模型（473 分）。</li>
+<li><strong>云与算力监管/基建同日推进</strong>：欧盟首次把 AWS、Azure 认定为云「守门人」，六个月整改；工信部规范 IDC、云、算力与 Token 计费；博通 Q4 AI 芯片收入 223 亿美元、同比 +245%。</li>
+<li><strong>三个更新缓慢/受限源按实际收录</strong>：leijuan 最新仍为 12-06 Tech Weekly；InfoQ 英文 feed 经镜像取回 8 条、最新 12-08；Brendan Gregg 站近期无更新（最近一篇 2026-02-07），未补造新动态。</li>
+</ol>
+<hr>
+</section>
+<section class="card "><h2>一、GitHub 热门</h2>
+<h3>1.1 综合日榜（daily，页面实际返回 12 条，按今日新增★降序）</h3>
+<table><thead><tr>
+<th>项目</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>今日★</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>magnitudedev/magnitude</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">性能</span></td>
+<td>开源推理引擎，把模型分散到 GPU、内存与 SSD，在普通 Mac/PC 上跑（Rust）</td>
+<td><span class="stars">+1598</span></td>
+<td><a href="https://github.com/magnitudedev/magnitude">链接</a></td>
+</tr>
+<tr>
+<td>hindsightai/hindsight</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>Agent Memory That Learns：可学习的智能体记忆（Python）</td>
+<td><span class="stars">+1573</span></td>
+<td><a href="https://github.com/hindsightai/hindsight">链接</a></td>
+</tr>
+<tr>
+<td>BitterSecurity/Decepticon</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">安全</span></td>
+<td>面向红队的自主黑客 Agent（Python）</td>
+<td><span class="stars">+601</span></td>
+<td><a href="https://github.com/BitterSecurity/Decepticon">链接</a></td>
+</tr>
+<tr>
+<td>PurpleDoubleD/locally-uncensored</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>桌面端一体化本地 AI 工作室：对话、图像/视频生成与编码 Agent，无需 Docker 与云（TypeScript）</td>
+<td><span class="stars">+504</span></td>
+<td><a href="https://github.com/PurpleDoubleD/locally-uncensored">链接</a></td>
+</tr>
+<tr>
+<td>ruvnet/ruflo</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>原始 agent harness，支持多玩家蜂群、自适应记忆、自学习与联邦（TypeScript）</td>
+<td><span class="stars">+465</span></td>
+<td><a href="https://github.com/ruvnet/ruflo">链接</a></td>
+</tr>
+<tr>
+<td>unslothai/unsloth</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>本地运行与训练 LLM、扩散模型的 UI，支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3 等（Python）</td>
+<td><span class="stars">+344</span></td>
+<td><a href="https://github.com/unslothai/unsloth">链接</a></td>
+</tr>
+<tr>
+<td>langbot-app/LangBot</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>生产级多平台智能机器人平台，支持 Agent、知识库、插件与飞书/钉钉/企微（Python）</td>
+<td><span class="stars">+265</span></td>
+<td><a href="https://github.com/langbot-app/LangBot">链接</a></td>
+</tr>
+<tr>
+<td>ethanplusai/sellbird</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>开源外呼平台，跑在用户自己的 Claude/ChatGPT 订阅上，自动找客户、写邮件并处理回复（Python）</td>
+<td><span class="stars">+264</span></td>
+<td><a href="https://github.com/ethanplusai/sellbird">链接</a></td>
+</tr>
+<tr>
+<td>XiaomingX/ai-money-maker-handbook</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>AI 副业赚钱指南合集（CSS）</td>
+<td><span class="stars">+232</span></td>
+<td><a href="https://github.com/XiaomingX/ai-money-maker-handbook">链接</a></td>
+</tr>
+<tr>
+<td>elastic/elasticsearch</td>
+<td><span class="tag tag-java">Java</span><span class="tag tag-bigdata">大数据</span></td>
+<td>分布式 RESTful 搜索引擎（Java）</td>
+<td><span class="stars">+202</span></td>
+<td><a href="https://github.com/elastic/elasticsearch">链接</a></td>
+</tr>
+<tr>
+<td>rancher/rancher</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>完整容器管理平台（Go）</td>
+<td><span class="stars">+169</span></td>
+<td><a href="https://github.com/rancher/rancher">链接</a></td>
+</tr>
+<tr>
+<td>mksglu/context-mode</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>本地插件，把工具输出挡在编码 Agent 上下文之外，用沙箱与 SQLite FTS5 检索减少 99% 上下文字节（JavaScript）</td>
+<td><span class="stars">+114</span></td>
+<td><a href="https://github.com/mksglu/context-mode">链接</a></td>
+</tr>
+</tbody></table>
+<h3>1.2 分语言榜补充（各取当日新增★ Top 5，已对综合日榜去重）</h3>
+<table><thead><tr>
+<th>项目</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>今日★</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>TypeScript</strong> · stablyai/orca</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>用自有订阅（Claude Code、Grok、Codex 等）跑一队 bot，支持桌面、移动端与远程运行时</td>
+<td><span class="stars">+3020</span></td>
+<td><a href="https://github.com/stablyai/orca">链接</a></td>
+</tr>
+<tr>
+<td><strong>TypeScript</strong> · thesysdev/openui</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>生成式 UI 开放标准</td>
+<td><span class="stars">+681</span></td>
+<td><a href="https://github.com/thesysdev/openui">链接</a></td>
+</tr>
+<tr>
+<td><strong>TypeScript</strong> · THU-MAIC/OpenMAIC</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>多智能体互动课堂，一键获得沉浸式多 Agent 学习体验</td>
+<td><span class="stars">+289</span></td>
+<td><a href="https://github.com/THU-MAIC/OpenMAIC">链接</a></td>
+</tr>
+<tr>
+<td><strong>TypeScript</strong> · ahmedkhaleel2004/gitdiagram</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>把任意 GitHub 仓库可视化为交互架构图与一分钟讲解视频</td>
+<td><span class="stars">+244</span></td>
+<td><a href="https://github.com/ahmedkhaleel2004/gitdiagram">链接</a></td>
+</tr>
+<tr>
+<td><strong>TypeScript</strong> · koala73/worldmonitor</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>实时全球情报看板，提供 REST API 与 MCP Server</td>
+<td><span class="stars">+104</span></td>
+<td><a href="https://github.com/koala73/worldmonitor">链接</a></td>
+</tr>
+<tr>
+<td><strong>Rust</strong> · rustdesk/rustdesk</td>
+<td><span class="tag tag-rust">Rust</span></td>
+<td>可自托管的开源远程桌面，替代 TeamViewer</td>
+<td><span class="stars">+236</span></td>
+<td><a href="https://github.com/rustdesk/rustdesk">链接</a></td>
+</tr>
+<tr>
+<td><strong>Rust</strong> · juspay/hyperswitch</td>
+<td><span class="tag tag-rust">Rust</span></td>
+<td>可组合的开源支付平台，PCI 合规，智能路由与成本可观测</td>
+<td><span class="stars">+223</span></td>
+<td><a href="https://github.com/juspay/hyperswitch">链接</a></td>
+</tr>
+<tr>
+<td><strong>Rust</strong> · flectar/mail</td>
+<td><span class="tag tag-rust">Rust</span><span class="tag tag-other">性能</span></td>
+<td>主打原生速度与瞬时启动的邮件客户端，空闲约 20MB 私有内存</td>
+<td><span class="stars">+206</span></td>
+<td><a href="https://github.com/flectar/mail">链接</a></td>
+</tr>
+<tr>
+<td><strong>Rust</strong> · rtk-ai/rtk</td>
+<td><span class="tag tag-rust">Rust</span><span class="tag tag-ai">AI</span></td>
+<td>CLI 代理，常见开发命令的 LLM token 消耗降 60–90%，单个 Rust 二进制、零依赖</td>
+<td><span class="stars">+134</span></td>
+<td><a href="https://github.com/rtk-ai/rtk">链接</a></td>
+</tr>
+<tr>
+<td><strong>Rust</strong> · GeorgeXie2333/usque-app</td>
+<td><span class="tag tag-rust">Rust</span></td>
+<td>非官方 Cloudflare WARP MASQUE 客户端，覆盖 Windows/macOS/Linux/Android</td>
+<td><span class="stars">+83</span></td>
+<td><a href="https://github.com/GeorgeXie2333/usque-app">链接</a></td>
+</tr>
+<tr>
+<td><strong>C</strong> · JustVugg/colibri</td>
+<td><span class="tag tag-other">C</span><span class="tag tag-other">性能</span></td>
+<td>分层 MoE 推理引擎：热专家在 GPU（CUDA/Vulkan）、温专家在内存、冷专家从 NVMe 流式加载</td>
+<td><span class="stars">+203</span></td>
+<td><a href="https://github.com/JustVugg/colibri">链接</a></td>
+</tr>
+<tr>
+<td><strong>C</strong> · Gamer92000/echo-dot-assist</td>
+<td><span class="tag tag-other">C</span><span class="tag tag-linux">Linux</span></td>
+<td>把 Amazon Echo 变成本地 Home Assistant 语音卫星，替换 Alexa 为小型 C 守护进程，无云</td>
+<td><span class="stars">+54</span></td>
+<td><a href="https://github.com/Gamer92000/echo-dot-assist">链接</a></td>
+</tr>
+<tr>
+<td><strong>C</strong> · DeusData/codebase-memory-mcp</td>
+<td><span class="tag tag-other">C</span><span class="tag tag-ai">AI</span></td>
+<td>把代码、文档与基础设施连成持久图谱，供开发者和 Agent 做本地代码智能</td>
+<td><span class="stars">+52</span></td>
+<td><a href="https://github.com/DeusData/codebase-memory-mcp">链接</a></td>
+</tr>
+<tr>
+<td><strong>C</strong> · effekseer/Effekseer</td>
+<td><span class="tag tag-other">C</span></td>
+<td>粒子特效制作工具</td>
+<td><span class="stars">+48</span></td>
+<td><a href="https://github.com/effekseer/Effekseer">链接</a></td>
+</tr>
+<tr>
+<td><strong>C</strong> · dikeckaan/mu300-linux</td>
+<td><span class="tag tag-other">C</span><span class="tag tag-linux">Linux</span></td>
+<td>在中兴 F50/MU300 5G 热点上于 Android 旁运行 Linux，提供主线 6.18/7.3 内核</td>
+<td><span class="stars">+37</span></td>
+<td><a href="https://github.com/dikeckaan/mu300-linux">链接</a></td>
+</tr>
+<tr>
+<td><strong>Go</strong> · goharbor/harbor</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>CNCF 毕业的容器镜像与 OCI 制品仓库，带策略、权限、漏洞扫描与签名</td>
+<td><span class="stars">+200</span></td>
+<td><a href="https://github.com/goharbor/harbor">链接</a></td>
+</tr>
+<tr>
+<td><strong>Go</strong> · grafana/loki</td>
+<td><span class="tag tag-bigdata">大数据</span></td>
+<td>类 Prometheus 的日志系统</td>
+<td><span class="stars">+182</span></td>
+<td><a href="https://github.com/grafana/loki">链接</a></td>
+</tr>
+<tr>
+<td><strong>Go</strong> · alibaba/open-code-review</td>
+<td><span class="tag tag-other">Go</span><span class="tag tag-ai">AI</span></td>
+<td>阿里开源代码审查：确定性流水线 + LLM Agent，行级评论与多语言规则集</td>
+<td><span class="stars">+156</span></td>
+<td><a href="https://github.com/alibaba/open-code-review">链接</a></td>
+</tr>
+<tr>
+<td><strong>Go</strong> · prometheus/prometheus</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>监控系统与时序数据库</td>
+<td><span class="stars">+153</span></td>
+<td><a href="https://github.com/prometheus/prometheus">链接</a></td>
+</tr>
+<tr>
+<td><strong>Java</strong> · PaperMC/Paper</td>
+<td><span class="tag tag-java">Java</span></td>
+<td>高性能 Minecraft 服务器，修复玩法与机制不一致</td>
+<td><span class="stars">+7</span></td>
+<td><a href="https://github.com/PaperMC/Paper">链接</a></td>
+</tr>
+<tr>
+<td><strong>Java</strong> · kunal-kushwaha/DSA-Bootcamp-Java</td>
+<td><span class="tag tag-java">Java</span></td>
+<td>Java 数据结构与算法 + 面试准备训练营代码与笔记</td>
+<td><span class="stars">+7</span></td>
+<td><a href="https://github.com/kunal-kushwaha/DSA-Bootcamp-Java">链接</a></td>
+</tr>
+<tr>
+<td><strong>Java</strong> · SeleniumHQ/selenium</td>
+<td><span class="tag tag-java">Java</span></td>
+<td>浏览器自动化框架与生态</td>
+<td><span class="stars">+5</span></td>
+<td><a href="https://github.com/SeleniumHQ/selenium">链接</a></td>
+</tr>
+<tr>
+<td><strong>Java</strong> · apache/iceberg</td>
+<td><span class="tag tag-java">Java</span><span class="tag tag-bigdata">大数据</span></td>
+<td>开源表格式 Apache Iceberg</td>
+<td><span class="stars">+4</span></td>
+<td><a href="https://github.com/apache/iceberg">链接</a></td>
+</tr>
+<tr>
+<td><strong>Python</strong> · volcengine/OpenViking</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-bigdata">大数据</span></td>
+<td>面向 AI Agent 的自进化上下文数据库，统一 Agent 记忆、知识 RAG 与技能</td>
+<td><span class="stars">+51</span></td>
+<td><a href="https://github.com/volcengine/OpenViking">链接</a></td>
+</tr>
+</tbody></table>
+<p class="note">综合日榜 WebFetch 实际返回 12 条，按今日新增★取全部；Python 榜前 5 与 TypeScript 榜前 2、Rust 榜第 1、Java 榜第 1、Go 榜第 1、C 榜 kimi-k3-in-c 均与日榜重复已去重；Java 榜去重后仅 4 条、Go 榜 4 条、Python 榜 1 条，据实收录不补造。</p>
+<hr>
+</section>
+<section class="card "><h2>二、Hacker News（front page，20 条中取技术相关 15 条，按分数排序）</h2>
+<table><thead><tr>
+<th>标题</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>分数</th>
+<th>评论</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>Why are we taking AI executives seriously?</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>质疑 AI 高管话语权的讨论，当日榜首</td>
+<td><span class="stars">725</span></td>
+<td>684</td>
+<td><a href="https://news.ycombinator.com/item?id=50822944">链接</a></td>
+</tr>
+<tr>
+<td>The internet needs new locks. Don't let NSA pick them</td>
+<td><span class="tag tag-other">安全</span></td>
+<td>反对 NSA 介入互联网加密标准，呼吁新锁机制</td>
+<td><span class="stars">704</span></td>
+<td>236</td>
+<td><a href="https://soghoian.net/blog/internet-needs-new-locks/">链接</a></td>
+</tr>
+<tr>
+<td>Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>诉讼文件称 Amodei 批准从 LibGen 下载 500 万本书</td>
+<td><span class="stars">600</span></td>
+<td>275</td>
+<td><a href="https://twitter.com/i/trending/2130681329087906197">链接</a></td>
+</tr>
+<tr>
+<td>Theta – A foundation model trained on neural network weights directly</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>直接在神经网络权重上训练的基础模型</td>
+<td><span class="stars">473</span></td>
+<td>160</td>
+<td><a href="https://weightspacelabs.ai/theta/">链接</a></td>
+</tr>
+<tr>
+<td>HashiCorp has identified unauthorized access to HCP Terraform</td>
+<td><span class="tag tag-other">安全</span></td>
+<td>HashiCorp 披露 HCP Terraform 未授权访问</td>
+<td><span class="stars">393</span></td>
+<td>139</td>
+<td><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844">链接</a></td>
+</tr>
+<tr>
+<td>LibreOffice downloads and donations surge as Europe grows wary of US tech</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>欧洲对美国技术警惕上升，LibreOffice 下载与捐赠激增</td>
+<td><span class="stars">379</span></td>
+<td>119</td>
+<td><a href="https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394">链接</a></td>
+</tr>
+<tr>
+<td>The 10 Levels of Shader Math</td>
+<td><span class="tag tag-other">其他</span><span class="tag tag-other">性能</span></td>
+<td>着色器数学的十个层次</td>
+<td><span class="stars">358</span></td>
+<td>77</td>
+<td><a href="https://fragcoord.xyz/t/tf1bv2g5">链接</a></td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">安全</span></td>
+<td>英国 AISI 称 Kimi K3.1 Pro 在新网络靶场上与 Claude Mythos 5 表现相当</td>
+<td><span class="stars">302</span></td>
+<td>108</td>
+<td><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">链接</a></td>
+</tr>
+<tr>
+<td>Olo – A whole desktop for Linux, in the spirit of BeOS</td>
+<td><span class="tag tag-linux">Linux</span></td>
+<td>承 BeOS 精神的 Linux 桌面环境</td>
+<td><span class="stars">191</span></td>
+<td>113</td>
+<td><a href="https://olo-desktop.com/">链接</a></td>
+</tr>
+<tr>
+<td>SwiftCrossUI</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>跨平台 Swift UI 框架</td>
+<td><span class="stars">171</span></td>
+<td>46</td>
+<td><a href="https://swiftcrossui.dev">链接</a></td>
+</tr>
+<tr>
+<td>Proofs for Free</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>Elm 官方关于形式化证明的文章</td>
+<td><span class="stars">162</span></td>
+<td>43</td>
+<td><a href="https://elm-lang.org/news/proofs-for-free">链接</a></td>
+</tr>
+<tr>
+<td>How much water and electricity does AI use?</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-cloud">云计算</span></td>
+<td>OpenAI 披露 AI 用水与用电量</td>
+<td><span class="stars">160</span></td>
+<td>190</td>
+<td><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">链接</a></td>
+</tr>
+<tr>
+<td>Quantum attacks on ECC within the block times of most cryptocurrencies</td>
+<td><span class="tag tag-other">安全</span></td>
+<td>论文讨论在多数加密货币出块时间内完成对 ECC 的量子攻击</td>
+<td><span class="stars">147</span></td>
+<td>171</td>
+<td><a href="https://arxiv.org/abs/2612.13694">链接</a></td>
+</tr>
+<tr>
+<td>Backblaze customer found a tracking pixel that sent user file names to LinkedIn</td>
+<td><span class="tag tag-other">安全</span></td>
+<td>Backblaze 用户发现追踪像素把文件名发给 LinkedIn</td>
+<td><span class="stars">147</span></td>
+<td>38</td>
+<td><a href="https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/">链接</a></td>
+</tr>
+<tr>
+<td>GPUI Has Its Own Repository</td>
+<td><span class="tag tag-rust">Rust</span></td>
+<td>Zed 把 GPUI 拆成独立仓库</td>
+<td><span class="stars">137</span></td>
+<td>29</td>
+<td><a href="https://zed.dev/blog/gpui-own-repository">链接</a></td>
+</tr>
+</tbody></table>
+<p class="note">前 20 中另 5 条为生活/泛话题或问答（Oakland 教室空气净化器、Ask HN: 写作资源、Understanding the VP ≠ VNP Proof、Solving the K8s-1M Problem、Microsoft Patches 1,300 Flaws），未纳入上述技术条目；其中微软补丁与 K8s 百万连接问题偏工程应急，附此备注供参考。</p>
+<hr>
+</section>
+<section class="card "><h2>三、leijuan 技术博客（linux_china）</h2>
+<table><thead><tr>
+<th>标题</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>日期</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>Tech Weekly 2026-12-06</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-bigdata">大数据</span><span class="tag tag-java">Java</span></td>
+<td>本周聚合：SGLang v1.0、Kotlin 2.5、Qwen4-35B-A3B</td>
+<td>2026-12-06</td>
+<td><a href="https://leijuan.davao.page/blog/2026-12-06-tech-weekly">链接</a></td>
+</tr>
+<tr>
+<td>Tech Weekly 2026-11-29</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>本周聚合：GLM-5.4、Quarkus 4.0</td>
+<td>2026-11-29</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-29-tech-weekly">链接</a></td>
+</tr>
+<tr>
+<td>Tech Weekly 2026-11-22</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-java">Java</span></td>
+<td>本周聚合：Qwen4-Max、PostgreSQL 19、PHP 8.6</td>
+<td>2026-11-22</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-22-tech-weekly">链接</a></td>
+</tr>
+<tr>
+<td>Kiri: 轻量容器 Runtime</td>
+<td><span class="tag tag-linux">Linux</span><span class="tag tag-other">性能</span></td>
+<td>极致性能、内存占用低、兼容 Docker、安全、AI 友好的轻量容器 Runtime</td>
+<td>2026-11-17</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-17-kiri">链接</a></td>
+</tr>
+<tr>
+<td>Tech Weekly 2026-11-15</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-rust">Rust</span></td>
+<td>本周聚合：llama.cpp 1.0、Rust 1.100.0</td>
+<td>2026-11-15</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-15-tech-weekly">链接</a></td>
+</tr>
+<tr>
+<td>zawk 0.7 更新：AI 友好，性能提升，标准库函数扩大</td>
+<td><span class="tag tag-other">性能</span><span class="tag tag-other">其他</span></td>
+<td>zawk 编译原理与实现之 Cranelift 篇</td>
+<td>2026-11-11</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-11-zawk">链接</a></td>
+</tr>
+<tr>
+<td>Tech Weekly 2026-11-08</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>本周聚合：FastAPI Cloud、Libghostty 1.0、DeepSeek Super-agent、Technology Radar Vol 35</td>
+<td>2026-11-08</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-08-tech-weekly">链接</a></td>
+</tr>
+<tr>
+<td>FastAPI Cloud 对外开发</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>快速部署 FastAPI 应用</td>
+<td>2026-11-03</td>
+<td><a href="https://leijuan.davao.page/blog/2026-11-03-fastapi-cloud">链接</a></td>
+</tr>
+</tbody></table>
+<p>Brendan Gregg 站近期无更新，最近一篇：Why I joined OpenAI（2026-02-07）。</p>
+<hr>
+</section>
+<section class="card "><h2>四、InfoQ</h2>
+<h3>4.1 InfoQ 中文（首页有直链的重点条目，优先 AI / Java / 云计算 / 大数据）</h3>
+<table><thead><tr>
+<th>标题</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>发布时间</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>谷歌发布 Agent Compute Engine，用于安全运行 AI 智能体</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-cloud">云计算</span></td>
+<td>谷歌推出专门安全运行 AI 智能体的计算引擎</td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3">链接</a></td>
+</tr>
+<tr>
+<td>企业 AI 的下一场硬仗，在数据层</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-bigdata">大数据</span></td>
+<td>企业 AI 落地的瓶颈与竞争点转向数据层</td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/48uOux7Pw8YGiXpbBMMl">链接</a></td>
+</tr>
+<tr>
+<td>多智能体系统如何规模落地企业生产？拆解 openJiuwen 高可用多副本架构演进</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-cloud">云计算</span></td>
+<td>拆解 openJiuwen 多智能体系统的高可用多副本架构</td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/h6bhTudo7gSSKDCXsqzA">链接</a></td>
+</tr>
+<tr>
+<td>超越 OpenRouter，百度盯上 AI 模型交易：不只比价格，还要给供应商算信用账</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>百度做 AI 模型交易平台，引入供应商信用评价</td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/W0QrZuHl44D7W774UWLw">链接</a></td>
+</tr>
+<tr>
+<td>Claude Code 被曝其「不再询问」功能会泄露密钥</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">安全</span></td>
+<td>Claude Code 的「不再询问」功能存在密钥泄露风险</td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz">链接</a></td>
+</tr>
+<tr>
+<td>再吹安全就不礼貌了：连 Rust 都没兜住，大厂抢卖 AI 修复生意</td>
+<td><span class="tag tag-rust">Rust</span><span class="tag tag-other">安全</span></td>
+<td>Rust 也未能免疫安全问题，厂商转向卖 AI 修复服务</td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/news/voNoklSOkqSvGuFmYDQq">链接</a></td>
+</tr>
+<tr>
+<td>数据治理、AI Agent、系统安全如何协同演进？观测未来大会给出新答案</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-other">安全</span></td>
+<td>观测未来大会讨论数据治理、Agent 与系统安全的协同</td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/Quvj2kgAkqTjD2ysWeAm">链接</a></td>
+</tr>
+<tr>
+<td>连评判 AI 的 AI 都不可靠！如何将「天生不确定」的大模型装进金融级生产系统？</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>讨论大模型不确定性与金融级生产系统的可靠性工程</td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/HJAvAfamzoHPhfUBc0sN">链接</a></td>
+</tr>
+<tr>
+<td>Agent 能不能真正用到机器人上？杭擎智能探索总结</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>杭擎智能总结 Agent 在机器人上的落地实践</td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/article/gR8h8g0pDgycSMZLE4MJ">链接</a></td>
+</tr>
+<tr>
+<td>OpenAI 和 Anthropic 底层架构接近 Kimi，后训练全靠 30 人熬夜打补丁</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>前核心研究员揭秘三家模型底层架构与后训练工程</td>
+<td>近期</td>
+<td><a href="https://www.infoq.cn/news/lohZSy8mWjkDdF4NXeUr">链接</a></td>
+</tr>
+</tbody></table>
+<p class="note">InfoQ 中文首页新闻流当日还有以下条目，但首页未给文章直链，放第七段「重大发布速递」并注明来源：港大罗平团队机器人自改代码成功率提升近 40%、英伟达/微软/OpenAI 结盟打通 Agent 上下文（Anthropic 缺席）、DigitalOcean MicroVM 正式可用、AWS Context 正式上线、Datadog Java 生态现状报告、Cloudflare 开源 Kitesurf 浏览器引擎、蚂蚁 Stargazer 数据引擎实践。首页「AI 快讯」多条亦无直链，同放第七段。</p>
+<h3>4.2 InfoQ 英文（feed 最新 8 条，最新为 12-08）</h3>
+<table><thead><tr>
+<th>标题</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>日期</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>Engineering on Shifting Ground: Building Dependable AI Systems（Article Series）</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>关于构建可靠 AI 系统的系列文章开篇</td>
+<td>2026-12-08</td>
+<td><a href="https://www.infoq.com/articles/engineering-shifting-ground-article-series/">链接</a></td>
+</tr>
+<tr>
+<td>Dependable Decisions from Probabilistic Components</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>从概率组件得到可靠决策：分布保证与密封决策清单</td>
+<td>2026-12-08</td>
+<td><a href="https://www.infoq.com/articles/dependable-ai-sealed-decision-manifests/">链接</a></td>
+</tr>
+<tr>
+<td>Amazon API Gateway Adds API Portal to Discover APIs and AI Endpoints</td>
+<td><span class="tag tag-cloud">云计算</span><span class="tag tag-ai">AI</span></td>
+<td>AWS API Gateway 新增 API 门户，统一发现 API 与 AI 端点</td>
+<td>2026-12-08</td>
+<td><a href="https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/">链接</a></td>
+</tr>
+<tr>
+<td>Chrome 154 Introduces frame-sizing CSS Property</td>
+<td><span class="tag tag-other">其他</span></td>
+<td>Chrome 154 新增 frame-sizing CSS 属性，替代响应式 iframe 的 postMessage 变通方案</td>
+<td>2026-12-07</td>
+<td><a href="https://www.infoq.com/news/2026/12/chrome-154-iframe/">链接</a></td>
+</tr>
+<tr>
+<td>JEP 546 Lets ZGC Size Its Own Heap in JDK 28</td>
+<td><span class="tag tag-java">Java</span><span class="tag tag-other">性能</span></td>
+<td>JDK 28 的 JEP 546 让 ZGC 通过可选开关自动定堆大小</td>
+<td>2026-12-07</td>
+<td><a href="https://www.infoq.com/news/2026/12/jep-546-jdk-28/">链接</a></td>
+</tr>
+<tr>
+<td>Java News Roundup: JDK 28 in Rampdown, JDK 29 Expert Group, MicroProfile, JobRunr, JHipster</td>
+<td><span class="tag tag-java">Java</span></td>
+<td>JDK 28 进入 rampdown、JDK 29 专家组与生态项目动态</td>
+<td>2026-12-07</td>
+<td><a href="https://www.infoq.com/news/2026/12/java-news-roundup-nov30-2026/">链接</a></td>
+</tr>
+<tr>
+<td>OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>OpenAI 为 ChatGPT 搭建基于大模型的广告栈，年收入运行率达 10 亿美元</td>
+<td>2026-12-07</td>
+<td><a href="https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/">链接</a></td>
+</tr>
+<tr>
+<td>Podcast: Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">安全</span></td>
+<td>用对象能力模型防止智能体运行时凭证泄露</td>
+<td>2026-12-07</td>
+<td><a href="https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/">链接</a></td>
+</tr>
+</tbody></table>
+<p class="note">InfoQ 英文 feed 直连被人机校验拦截，本轮经 RSS 镜像取回原始 feed，最新为 12-08，按实际收录 8 条，不伪装当日新闻。</p>
+<hr>
+</section>
+<section class="card "><h2>五、微博技术动态</h2>
+<table><thead><tr>
+<th>标题</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>2026 AI 十大趋势发布（量子位 MEET2027 智能未来大会）</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>12-09 大会发布《2026 年度 AI 十大趋势报告》，覆盖 AI 芯片与算力基建、大模型与智能体、世界模型与具身智能、科学智能等方向；核心命题从「如何获得智能」转向「如何组织智能、持续交付价值」</td>
+<td><a href="https://weibo.com/ttarticle/p/show?id=2309405374288214754255">链接</a></td>
+</tr>
+<tr>
+<td>华为发布《先进混合云赋能企业数智化转型研究报告》</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>第三届全球数智技术大会（GDTC）围绕 Data for AI / Net for AI，报告提出「云上敏态、云下稳态」协同，让混合云成为企业稳定、可持续的智能运行底座</td>
+<td><a href="https://weibo.com/1930559805/5374282516399969">链接</a></td>
+</tr>
+<tr>
+<td>CCF TF 技术前线 191 期：AI 智能体如何从「能演示」走向「可信赖」</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-bigdata">大数据</span></td>
+<td>12-19 线上，围绕语义资产、可解释自进化推理、数据到业务行动：可信 DataAgent、指标平台/本体/知识图谱提升智能问数一致性、多智能体自适应对弈与因果归因</td>
+<td><a href="https://weibo.com/ttarticle/p/show?id=2309405374164776648906">链接</a></td>
+</tr>
+<tr>
+<td>2026 互联网数据通信高峰论坛：AI-Centric 网络与智算底座</td>
+<td><span class="tag tag-cloud">云计算</span><span class="tag tag-bigdata">大数据</span></td>
+<td>12-04 厦门，华为 51.2T/100T 高密交换机已发货数万台；信通院称智算网络正从「连通」向「智联」跃升，DeepSeek 开源 DeepInfer 适配昇腾标志国产算力底座进入生产级验证</td>
+<td><a href="https://weibo.com/ttarticle/p/show?id=2309405374154760388725">链接</a></td>
+</tr>
+</tbody></table>
+<p class="note">微博当日检索命中以上 4 条技术文章；字节 Seed 团队架构调整（梁汝波兼任负责人）属组织人事，已剔除；Java、Rust、Linux、性能方向无独立可核验技术条目，不凑数。</p>
+<hr>
+</section>
+<section class="card "><h2>六、按方向速览</h2>
+<table><thead><tr>
+<th>方向</th>
+<th>今日重点</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="tag tag-ai">AI</span></td>
+<td><span class="stars">谷歌 Gemini 企业智能体全球开放并接入 Claude/OpenAI，推出 minis 子智能体；阿里成立企业 AI 事业部；HN 榜首「AI 高管为何被当真」725 分、Theta 直接在权重上训练基础模型 473 分；magnitude +1598★、hindsight +1573★、orca +3020★</span></td>
+</tr>
+<tr>
+<td><span class="tag tag-bigdata">大数据</span></td>
+<td><span class="stars">火山引擎 OpenViking 自进化上下文数据库（记忆 + RAG + 技能）；Elasticsearch +202★、Loki +182★、Iceberg +4★；企业 AI 的下一场硬仗在数据层（InfoQ）；CCF TF 谈可信 DataAgent 与智能问数一致性</span></td>
+</tr>
+<tr>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td><span class="stars">欧盟首次认定 AWS/Azure 为云「守门人」；谷歌 Agent Compute Engine；AWS API Gateway 新增 API 门户；华为先进混合云报告「云上敏态、云下稳态」；harbor +200★、rancher +169★</span></td>
+</tr>
+<tr>
+<td><span class="tag tag-java">Java</span></td>
+<td><span class="stars">JEP 546 让 ZGC 在 JDK 28 自动定堆；JDK 28 进入 rampdown、JDK 29 专家组；Datadog Java 生态现状报告；Elasticsearch +202★；PaperMC/DSA-Bootcamp +7★</span></td>
+</tr>
+<tr>
+<td><span class="tag tag-rust">Rust</span></td>
+<td><span class="stars">colibri +203★ 分层 MoE 推理引擎；rustdesk +236★、hyperswitch +223★、flectar/mail +206★、rtk +134★；Zed 把 GPUI 拆成独立仓库（HN 137 分）；InfoQ 讨论「连 Rust 都没兜住」的安全问题</span></td>
+</tr>
+<tr>
+<td><span class="tag tag-linux">Linux</span></td>
+<td><span class="stars">Olo 桌面环境承 BeOS 精神（HN 191 分）；echo-dot-assist 把 Echo 变本地语音卫星、mu300-linux 在 5G 热点旁跑主线 7.3 内核；OpenCloudOS / C1B 万兆并发等议题本周延续</span></td>
+</tr>
+<tr>
+<td><span class="tag tag-other">性能</span></td>
+<td><span class="stars">magnitude 跨 GPU/内存/SSD 推理；colibri 热/温/冷分层 MoE；flectar/mail 空闲约 20MB；JEP 546 ZGC 自定堆；着色器数学十层（HN 358 分）</span></td>
+</tr>
+<tr>
+<td><span class="tag tag-other">安全</span></td>
+<td><span class="stars">HN「互联网需要新锁，别让 NSA 选」704 分、ECC 量子攻击 147 分；HashiCorp HCP Terraform 未授权访问 393 分；Claude Code「不再询问」泄露密钥；Backblaze 追踪像素把文件名发给 LinkedIn；Decepticon +601★</span></td>
+</tr>
+</tbody></table>
+<hr>
+</section>
+<section class="card "><h2>七、重大发布速递</h2>
+<table><thead><tr>
+<th>事件</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>谷歌 Gemini 企业智能体全球开放</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-cloud">云计算</span></td>
+<td>12-10 凌晨，首次允许同一平台调用 Claude Opus 5.5/Sonnet 5.5，OpenAI 模型下周预览；近 90% 财富 100 强在用，AI 服务累计售出超 1 亿知识工作席位</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzkxOTAwMjQ3OA==&amp;amp;mid=2247485809&amp;amp;idx=1&amp;amp;sn=5c4a0c92684fdbb1819da1127591b660">链接</a></td>
+</tr>
+<tr>
+<td>阿里成立企业 AI 事业部</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>12-09 在 ATH 成立，整合千问办公、钉钉、Qoder、瓴羊，由陈宇森统筹</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzkxOTAwMjQ3OA==&amp;amp;mid=2247485809&amp;amp;idx=1&amp;amp;sn=5c4a0c92684fdbb1819da1127591b660">链接</a></td>
+</tr>
+<tr>
+<td>欧盟首次将云纳入监管</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>12-08 依《数字市场法》认定 AWS、Azure 为云服务「守门人」，六个月整改</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzkyODg3MzQ0Mg==&amp;amp;mid=2247489449&amp;amp;idx=1&amp;amp;sn=3a9c2417331f8842ea1ffc05d7b02a76">链接</a></td>
+</tr>
+<tr>
+<td>Anthropic 封禁密码破解</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">安全</span></td>
+<td>12-08 更新使用政策，Claude 全线禁止用于攻破加密，官方称影响不到 0.006% 会话</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzkyODg3MzQ0Mg==&amp;amp;mid=2247489449&amp;amp;idx=1&amp;amp;sn=3a9c2417331f8842ea1ffc05d7b02a76">链接</a></td>
+</tr>
+<tr>
+<td>MiniMax 开源 MiniMax Code</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>230 任务盲测得分 57.59%，与 Claude Code 的 58.18% 无显著差异，单任务 token 减少 57.1%</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzkyODg3MzQ0Mg==&amp;amp;mid=2247489449&amp;amp;idx=1&amp;amp;sn=3a9c2417331f8842ea1ffc05d7b02a76">链接</a></td>
+</tr>
+<tr>
+<td>阿里 HappyWan / 生数 Vidu S3</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>HappyWan 单次直出 45 秒视频、最多 70 个参考素材；Vidu S3 开源、消费级显卡实时 1080p 数字人</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzkyODg3MzQ0Mg==&amp;amp;mid=2247489449&amp;amp;idx=1&amp;amp;sn=3a9c2417331f8842ea1ffc05d7b02a76">链接</a></td>
+</tr>
+<tr>
+<td>信通院 12 月「方升」大模型基准评测</td>
+<td><span class="tag tag-ai">AI</span></td>
+<td>Claude Fable 5.2 居首、GPT-6.2 Astra 第二；MiniMax M4 为前十唯一国产模型（61.5 分，第十）</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzkxOTAwMjQ3OA==&amp;amp;mid=2247485809&amp;amp;idx=1&amp;amp;sn=5c4a0c92684fdbb1819da1127591b660">链接</a></td>
+</tr>
+<tr>
+<td>工信部规范 IDC、云、算力与 Token 计费</td>
+<td><span class="tag tag-cloud">云计算</span></td>
+<td>《关于规范互联网数据中心业务计费管理工作的通知》，要求云主机/云存储/智能算力计费准确透明，Token 计费试点核验用量</td>
+<td><a href="https://so.html5.qq.com/page/real/search_news?docid=70000021_5626b19fb8130952">链接</a></td>
+</tr>
+<tr>
+<td>博通 Q4 AI 芯片收入同比 +245%</td>
+<td><span class="tag tag-cloud">云计算</span><span class="tag tag-bigdata">大数据</span></td>
+<td>营收 354.4 亿美元（+97%），AI 芯片 223 亿美元（+245%），2027 财年 AI 收入指引上调至 1250 亿美元</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzkxOTAwMjQ3OA==&amp;amp;mid=2247485809&amp;amp;idx=1&amp;amp;sn=5c4a0c92684fdbb1819da1127591b660">链接</a></td>
+</tr>
+<tr>
+<td>InfoQ 中文首页新闻流（无直链）</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-cloud">云计算</span></td>
+<td>港大罗平团队机器人自改代码成功率 +40%；英伟达/微软/OpenAI 结盟打通 Agent 上下文（Anthropic 缺席）；DigitalOcean MicroVM GA；AWS Context GA；Cloudflare 开源 Kitesurf 浏览器引擎；蚂蚁 Stargazer 数据引擎实践；Datadog Java 生态现状报告；谷歌 Gemini 免费开放 Nano Banana 3 图像编辑、Midjourney V9 发布</td>
+<td><a href="https://www.infoq.cn/">链接</a></td>
+</tr>
+</tbody></table>
+</section>
+<section class="sources"><p>来源：GitHub Trending / Hacker News / InfoQ / leijuan / Brendan Gregg / 微博技术 · 检索补充：WebSearch</p></section>
+</div>
+</body>
+</html>
