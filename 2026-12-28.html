@@ -66,7 +66,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 <div class="wrap">
 <header><h1>技术研发日报 2026-12-28</h1>
 </header>
-<p class="note">数据源：GitHub Trending（daily + Rust/Java/Go/Python/C/TypeScript 分语言页）、Hacker News front_page API、leijuan（linux_china）、Brendan Gregg 站、InfoQ 中文/英文、微博技术检索、WebSearch 补充。x.com 需登录无法自动抓取，已用上述源等价覆盖社区热点；微博页面直连受限，技术条目通过站内检索获取。</p>
+<p class="note">数据源：GitHub Trending（daily + Rust/Java/Go/Python/C/TypeScript 分语言页）、大数据核心项目 GitHub Releases API、Hacker News front_page API、leijuan（linux_china）、Brendan Gregg 站、InfoQ 中文/英文、微博技术检索、WebSearch 补充。x.com 需登录无法自动抓取，已用上述源等价覆盖社区热点；微博页面直连受限，技术条目通过站内检索获取。</p>
 <section class="card hl"><h2>今日最值得看</h2>
 <ol class="takeaways">
 <li><strong>密码分析与 AI 能力管控同时登上 HN 焦点</strong>：清华团队首次给出标准 IV 下 37/38 步 SHA-512 实际碰撞并改进 39 步理论攻击（HN 543 分）；谷歌为 Gemini Carbon / Neon 增加密码安全护栏，限制协助削弱广泛加密方案但保留后量子迁移等防御用途；HN 榜首「Pulling Up the Ladder, Locking Down the Future」979 分 / 452 评论，质疑前沿实验室以安全名义限制预训练与 Agent 能力、拉开开放权重与闭源差距。</li>
@@ -699,12 +699,121 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 <p class="note">英文 feed 直连被人机校验拦截，经 RSS 镜像取回 8 条并带逐条 pubDate；周末与假期未更新，最新仍为 12-25，据实收录不伪装当日新闻。两源按标题去重无重复。</p>
 <hr>
 </section>
-<section class="card "><h2>五、微博技术动态</h2>
+<section class="card "><h2>五、大数据技术动态（版本发布与 AI 结合）</h2>
+<p class="note"><strong>大数据与 AI 的结合正沿三层演进</strong>：湖仓表格式把向量与多模态收进同一张表，查询引擎转向存算分离与混合检索，语义层 / 本体从「软技能」变成 Agent 调用数据的硬基础设施。</p>
+<h3>5.1 近 30 天核心项目版本发布（GitHub Releases API，按发布日期倒序）</h3>
+<table><thead><tr>
+<th>项目 / 版本</th>
+<th>方向</th>
+<th>一句话说明</th>
+<th>日期</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>ClickHouse v26.12.9.19-stable / v26.8.78.4-lts</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-other">性能</span></td>
+<td>月度稳定版与 LTS 同日更新，列存聚合引擎持续支撑 AI 特征与高频明细查询</td>
+<td>2026-12-27</td>
+<td><a href="https://github.com/ClickHouse/ClickHouse/releases">链接</a></td>
+</tr>
+<tr>
+<td>StarRocks 4.2.1</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-cloud">云计算</span></td>
+<td>共享数据节点默认启用远端 I/O 调度与 Data Cache，Data Cache 磁盘配额回落周期由 7200 秒缩至 180 秒，压低湖上多模态检索时延</td>
+<td>2026-12-22</td>
+<td><a href="https://github.com/StarRocks/starrocks/releases/tag/4.2.1">链接</a></td>
+</tr>
+<tr>
+<td>Qdrant v1.21.0</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-ai">AI</span></td>
+<td>默认启用 PiPNN 使 HNSW 索引构建快数倍，新增逐分片重打分与近似稀疏向量检索，直接服务 RAG / Agent 混合召回</td>
+<td>2026-12-21</td>
+<td><a href="https://github.com/qdrant/qdrant/releases/tag/v1.21.0">链接</a></td>
+</tr>
+<tr>
+<td>Apache Arrow 27.0.0</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-other">性能</span></td>
+<td>列式内存格式新版本，作为 Spark / Flink / 向量引擎与 AI 数据流水线之间的零拷贝底座</td>
+<td>2026-12-21</td>
+<td><a href="https://arrow.apache.org/release/27.0.0.html">链接</a></td>
+</tr>
+<tr>
+<td>Apache Doris 4.1.6</td>
+<td><span class="tag tag-bigdata">大数据</span></td>
+<td>4.1 稳定线维护版（同线 4.2.0 于 12-14 发布），MPP 与湖仓联邦统一查询入口</td>
+<td>2026-12-21</td>
+<td><a href="https://github.com/apache/doris/releases/tag/4.1.6-release">链接</a></td>
+</tr>
+<tr>
+<td>LanceDB v0.43.0-beta.16</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-ai">AI</span></td>
+<td>暴露向量查询分区并行，新增 Voyage AI embedding 函数，多模态数据湖与向量检索一体</td>
+<td>2026-12-21</td>
+<td><a href="https://github.com/lancedb/lancedb/releases/tag/v0.43.0-beta.16">链接</a></td>
+</tr>
+<tr>
+<td>Apache Beam 2.79.0</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-java">Java</span></td>
+<td>Java SDK、Fn harness 与 Dataflow worker 执行热路径性能优化，含安全加固与依赖批量更新</td>
+<td>2026-12-16</td>
+<td><a href="https://github.com/apache/beam/releases/tag/v2.79.0">链接</a></td>
+</tr>
+<tr>
+<td>Milvus v3.0.8</td>
+<td><span class="tag tag-bigdata">大数据</span><span class="tag tag-ai">AI</span></td>
+<td>增长分段支持异步建向量索引减少流式写入停顿，改进 ICU / 泰语 / 结巴分词与 emoji 分类，Python/Node/Java/Go SDK 同步</td>
+<td>2026-12-16</td>
+<td><a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.8">链接</a></td>
+</tr>
+<tr>
+<td>Delta Lake 4.5.0</td>
+<td><span class="tag tag-bigdata">大数据</span></td>
+<td>支持 Apache Spark 4.3.0，引入原生 Amazon S3 条件写支持多驱动并发提交，升级 Delta UniForm 与 Delta Sharing</td>
+<td>2026-12-12</td>
+<td><a href="https://github.com/delta-io/delta/releases/tag/v4.5.0">链接</a></td>
+</tr>
+</tbody></table>
+<p class="note">近 30 天无新 release 的核心表格式/引擎按实际日期标注，不伪造新动态：Apache Iceberg 1.12.0（2026-09-30）、Apache Paimon 2.1.1（2026-11-25）、DuckDB v2.0.1（2026-11-20）。Apache Spark / Flink / Kafka 在 GitHub 不发 releases，不计入本表。</p>
+<h3>5.2 大数据 × AI 技术演变</h3>
+<table><thead><tr>
+<th>演变线</th>
+<th>具体变化</th>
+<th>代表项目 / 来源</th>
+<th>链接</th>
+</tr></thead><tbody>
+<tr>
+<td>湖仓表格式 → 多模态「万物皆表」与 Agentic Lakehouse</td>
+<td>Iceberg / Delta / Lance / Paimon 把向量与文本、图像、音频、点云收进同一开放表格式；Paimon + Milvus 组合针对「数据湖 + 向量库」双系统一致性与运维复杂度；卓驭 × 阿里云 ZLake 以 DLF + EMR Serverless Spark/StarRocks + PAI 构建多模态湖仓，一湖两域共享 Ontology 语义模型</td>
+<td>VLDB 2026 / 阿里云开发者社区</td>
+<td><a href="https://developer.aliyun.com/article/1792705?ex=bigdata">链接</a></td>
+</tr>
+<tr>
+<td>查询引擎 → 存算分离与混合检索</td>
+<td>ClickHouse / StarRocks / Doris 强化共享数据缓存与远端 I/O 调度；Qdrant PiPNN 与逐分片重打分、Milvus 异步向量索引推动「向量 + 全文」混合检索取代纯向量 RAG</td>
+<td>GitHub Releases / 腾讯云开发者社区</td>
+<td><a href="https://cloud.tencent.com/developer/article/2798996">链接</a></td>
+</tr>
+<tr>
+<td>架构范式 → LTAP 与语义层硬化</td>
+<td>Databricks 联合创始人 Reynold Xin 在 VLDB 2026 提出「数据工程第三个黄金时代」：AI 智能体带来高并发、迭代式、事务与分析混合的新负载，Lakehouse 之上出现 LTAP（存储统一、计算按负载隔离）；语义层从「软技能」变硬基础设施，LLM 只负责把自然语言编译为语义层定义的逻辑查询而非自由拼 SQL，GraphRAG 补多跳关联查询；Gartner 判断 2030 年通用语义层将与数据平台、网络安全并列关键基础设施</td>
+<td>IT168 / 腾讯云开发者社区</td>
+<td><a href="https://cloud.it168.com/a2026/1225/6968/000006968190.shtml">链接</a></td>
+</tr>
+<tr>
+<td>基础设施 → AI² Infra</td>
+<td>从「平台服务 AI」转向「AI 参与驱动基础设施运行」：ZLake 探索智能体编排数据生产排产、资源配额与任务优先级，并把评测结果回流入湖形成模型自迭代闭环</td>
+<td>阿里云开发者社区</td>
+<td><a href="https://developer.aliyun.com/article/1792705?ex=bigdata">链接</a></td>
+</tr>
+</tbody></table>
+<hr>
+</section>
+<section class="card "><h2>六、微博技术动态</h2>
 <p>微博技术侧当日无新内容。</p>
 <p class="note">两轮 <code>site:weibo.com</code> 站内检索（freshness=d2）均未命中可核验的原创技术微博原帖，返回内容多为站外转载（163.com / mp.weixin.qq.com / fund.eastmoney.com / baijiahao.baidu.com）与泛财经、热搜聚合页，按规则不凑数；其中当日重大技术动态已在「重大发布速递」按原始来源收录。</p>
 <hr>
 </section>
-<section class="card "><h2>六、按方向速览</h2>
+<section class="card "><h2>七、按方向速览</h2>
 <table><thead><tr>
 <th>方向</th>
 <th>重点条目</th>
@@ -717,8 +826,8 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 </tr>
 <tr>
 <td><span class="tag tag-bigdata">大数据</span></td>
-<td>JSON Huang GPU JSON 解析算法（HN 447）；Hardwood 1.1 Parquet 本地与 S3 并行写器；AWS Aurora 数据库集群组预览；网易传媒 OceanBase 集中式 + 向量检索一体化（RT 降 14%–66%、CPU 省 70%+）</td>
-<td>HN / InfoQ 英文 / InfoQ 中文</td>
+<td>JSON Huang GPU JSON 解析算法（HN 447）；Hardwood 1.1 Parquet 本地与 S3 并行写器；AWS Aurora 数据库集群组预览；网易传媒 OceanBase 集中式 + 向量检索一体化（RT 降 14%–66%、CPU 省 70%+）；版本发布：ClickHouse 26.12 / StarRocks 4.2.1 / Delta Lake 4.5.0 / Arrow 27.0 / Qdrant 1.21 / Milvus 3.0.8 / LanceDB 0.43；演变：开放表格式收向量与多模态、LTAP 与语义层硬化、混合检索与 AI² Infra</td>
+<td>HN / InfoQ / 大数据技术动态</td>
 </tr>
 <tr>
 <td><span class="tag tag-cloud">云计算</span></td>
@@ -753,7 +862,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 </tbody></table>
 <hr>
 </section>
-<section class="card "><h2>七、重大发布速递</h2>
+<section class="card "><h2>八、重大发布速递</h2>
 <table><thead><tr>
 <th>事件</th>
 <th>方向</th>
