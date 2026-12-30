@@ -66,14 +66,14 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 <div class="wrap">
 <header><h1>技术研发日报 2026-12-30</h1>
 </header>
-<p class="note">数据源：GitHub Trending（daily + Rust/Java/Python/C 分语言榜，Go 与 TypeScript 分语言榜本轮抓取超时）、Hacker News front_page API、leijuan（linux_china）、Brendan Gregg 站、InfoQ 中文/英文、大数据核心项目 GitHub Releases Atom、微博技术检索、WebSearch 补充。x.com 需登录无法自动抓取，已用 Hacker News + InfoQ + GitHub 等价覆盖社区热点；微博页面直连受限，技术条目通过站内检索获取。</p>
+<p class="note">数据源：GitHub Trending（daily + Rust/Java/Go/Python/C/TypeScript 分语言榜，Go 与 TypeScript 首轮超时后已重跑补齐）、Hacker News front_page API、leijuan（linux_china）、Brendan Gregg 站、InfoQ 中文/英文、大数据核心项目 GitHub Releases Atom、微博技术检索、WebSearch 补充。x.com 需登录无法自动抓取，已用 Hacker News + InfoQ + GitHub 等价覆盖社区热点；微博页面直连受限，技术条目通过站内检索获取。</p>
 <section class="card hl"><h2>今日最值得看</h2>
 <ol class="takeaways">
 <li><strong>Google 测试环境遭入侵，两款 Gemini 4 模型代码被窃霸榜 HN</strong>：「Unauthorized exfiltration from a testing environment」1513 分 / 747 评论；Google 披露攻击者利用员工凭据于 12-24 至 12-25 进入独立云端测试环境，取得 Gemini 4 Hydrogen 与 Carbon 部分版本代码，称未发现模型篡改及用户/训练数据被访问。</li>
 <li><strong>Linux 内核与 C 库同日曝出两个高危漏洞</strong>：26 年历史的 glibc 本地提权漏洞（HN 679 分 / 249 评论，无需密码即可拿 root）与 ConfusedTCP（默认配置下 Linux 远程内核内存破坏，150 分）；同期 EWM（Emacs Wayland Manager）101 分。</li>
 <li><strong>小模型与端侧推理硬指标刷新</strong>：Marlin-4B 仅 2.6 GB 以 115 tok/s 超过 Mistral 24B 与 Gemma 12B（HN 437 分）；llama.cpp b13795 修正微软 BitNet b1.58 2B4T 激活函数，手机困惑度从 101.84 降至 16.91；vLLM-Omni 支持 MAGI-2，专家量化使峰值显存降 48.4%。</li>
 <li><strong>语义层与本体进入业务可验收讨论</strong>：InfoQ 中文连发「速度与失真：如何控制语义漂移」「SQL 写对了，业务答案就一定正确吗？解读 Snowflake 业务本体」「从问数到自建 Agent」；InfoQ 英文刊出「Feeding Enterprise Knowledge Into RAG Systems：从 Confluence 到 Markdown 再到 AI 搜索」，企业知识入库与语义口径成为 Agent 落地瓶颈。</li>
-<li><strong>GitHub 日榜由 Agent 工具链与本地推理主导</strong>：Decepticon +2508★、agent-sprite-forge +2086★、agent-wechat +1877★、Agent-Reach +1676★、Horizon +1197★；分语言榜 MinerU（Python）+1025★、nv-uefi-unlocker（Rust）+541★、dbx（Rust）+186★、colibri（C，MoE 分层卸载 GPU/RAM/NVMe）+84★。</li>
+<li><strong>GitHub 日榜由 Agent 工具链与本地推理主导</strong>：Decepticon +2508★、agent-sprite-forge +2086★、agent-wechat +1877★、Agent-Reach +1676★、Horizon +1197★；分语言榜补抓后 ARTEX（Go）+1666★、t3code（TypeScript）+1526★、MinerU（Python）+1025★、hyperframes（TypeScript）+722★、lusor（TypeScript）+662★、nv-uefi-unlocker（Rust）+541★、colibri（C，MoE 分层卸载 GPU/RAM/NVMe）+84★。</li>
 </ol>
 <hr>
 </section>
@@ -164,7 +164,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 <td><a href="https://github.com/infiniflow/ragflow">链接</a></td>
 </tr>
 </tbody></table>
-<h3>1.2 分语言榜补充（各取当日新增★ Top 5，已对综合日榜去重）</h3>
+<h3>1.2 分语言榜补充（各取当日新增★ Top 5，已对综合日榜去重，按今日新增★降序）</h3>
 <table><thead><tr>
 <th>项目</th>
 <th>方向</th>
@@ -173,6 +173,20 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 <th>链接</th>
 </tr></thead><tbody>
 <tr>
+<td>BaaRai/ARTEX（Go）</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>自托管、模型无关的 AI 自主渗透测试系统，带证据链结论，AGPL-3.0</td>
+<td><span class="stars">+1666</span></td>
+<td><a href="https://github.com/BaaRai/ARTEX">链接</a></td>
+</tr>
+<tr>
+<td>pingdotgg/t3code（TypeScript）</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>从任意电脑或手机控制 Claude Code、Codex 等编码 Agent</td>
+<td><span class="stars">+1526</span></td>
+<td><a href="https://github.com/pingdotgg/t3code">链接</a></td>
+</tr>
+<tr>
 <td>opendatalab/MinerU（Python）</td>
 <td><span class="tag tag-ai">AI</span><span class="tag tag-bigdata">大数据</span></td>
 <td>将 PDF / Office 等复杂文档转为 LLM-ready markdown / JSON，面向 Agentic 工作流</td>
@@ -180,11 +194,39 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 <td><a href="https://github.com/opendatalab/MinerU">链接</a></td>
 </tr>
 <tr>
+<td>heygen-com/hyperframes（TypeScript）</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>HeyGen 开源 AI 视频编辑器，用 Claude Code / Codex 写 HTML 渲染 MP4</td>
+<td><span class="stars">+722</span></td>
+<td><a href="https://github.com/heygen-com/hyperframes">链接</a></td>
+</tr>
+<tr>
+<td>lusor-ai/lusor（TypeScript）</td>
+<td><span class="tag tag-cloud">云计算</span><span class="tag tag-ai">AI</span></td>
+<td>在云端规模化部署真实 iPhone / Android 设备，把 Agent 带到移动端</td>
+<td><span class="stars">+662</span></td>
+<td><a href="https://github.com/lusor-ai/lusor">链接</a></td>
+</tr>
+<tr>
 <td>physicsdolphin/nv-uefi-unlocker（Rust）</td>
 <td><span class="tag tag-rust">Rust</span><span class="tag tag-other">性能</span></td>
 <td>UEFI 前置驱动级 NVIDIA GPU 解锁器，覆盖 Windows / Linux / Hackintosh，已验证 RTX 20/30/40 与 GTX 16 系</td>
 <td><span class="stars">+541</span></td>
 <td><a href="https://github.com/physicsdolphin/nv-uefi-unlocker">链接</a></td>
+</tr>
+<tr>
+<td>thesysdev/openui（TypeScript）</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>生成式 UI 开放标准（Open Standard for Generative UI）</td>
+<td><span class="stars">+409</span></td>
+<td><a href="https://github.com/thesysdev/openui">链接</a></td>
+</tr>
+<tr>
+<td>tashfeenahmed/freellmapi（TypeScript）</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>聚合 87 家免费 LLM 提供商、1313 个模型端点，统一 /v1 接口与自动故障转移</td>
+<td><span class="stars">+393</span></td>
+<td><a href="https://github.com/tashfeenahmed/freellmapi">链接</a></td>
 </tr>
 <tr>
 <td>flectar/mail（Rust）</td>
@@ -201,11 +243,32 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 <td><a href="https://github.com/t8y2/dbx">链接</a></td>
 </tr>
 <tr>
+<td>t8y2/motty（Go）</td>
+<td><span class="tag tag-other">Go</span><span class="tag tag-other">其他</span></td>
+<td>原生 Go 桌面单窗口集成 SSH/SFTP、端口转发、VNC/RDP、AI 助手与 MCP，无 webview</td>
+<td><span class="stars">+151</span></td>
+<td><a href="https://github.com/t8y2/motty">链接</a></td>
+</tr>
+<tr>
+<td>vxcontrol/pentagi（Go）</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>全自主 AI Agent 渗透测试系统，执行复杂渗透任务</td>
+<td><span class="stars">+92</span></td>
+<td><a href="https://github.com/vxcontrol/pentagi">链接</a></td>
+</tr>
+<tr>
 <td>JustVugg/colibri（C）</td>
 <td><span class="tag tag-other">性能</span><span class="tag tag-ai">AI</span></td>
 <td>面向前沿 MoE 模型的分层推理引擎：热专家常驻 GPU（CUDA/Vulkan）、温专家在内存、冷专家从 NVMe 流式加载</td>
 <td><span class="stars">+84</span></td>
 <td><a href="https://github.com/JustVugg/colibri">链接</a></td>
+</tr>
+<tr>
+<td>RuoJi6/ARTEX（Go）</td>
+<td><span class="tag tag-ai">AI</span><span class="tag tag-other">其他</span></td>
+<td>Autumn-27/ARTEX 原仓库开发者维护的开源延续版本</td>
+<td><span class="stars">+71</span></td>
+<td><a href="https://github.com/RuoJi6/ARTEX">链接</a></td>
 </tr>
 <tr>
 <td>LiberNT/LiberNT（C）</td>
@@ -222,18 +285,18 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 <td><a href="https://github.com/effekseer/Effekseer">链接</a></td>
 </tr>
 <tr>
-<td>Revivedx/SavageWindRecomp（C）</td>
-<td><span class="tag tag-other">C</span><span class="tag tag-other">性能</span></td>
-<td>将《塞尔达传说：旷野之息》Switch v1.9.0 静态重编译到 Windows / Linux</td>
-<td><span class="stars">+28</span></td>
-<td><a href="https://github.com/Revivedx/SavageWindRecomp">链接</a></td>
-</tr>
-<tr>
 <td>jeecgboot/JeecgBoot（Java）</td>
 <td><span class="tag tag-java">Java</span><span class="tag tag-ai">AI</span></td>
 <td>开源 AI 低代码平台，内置权限、工作流、报表与 AI 知识库/MCP，AI Skills 一句话生成完整业务系统</td>
 <td><span class="stars">+28</span></td>
 <td><a href="https://github.com/jeecgboot/JeecgBoot">链接</a></td>
+</tr>
+<tr>
+<td>Revivedx/SavageWindRecomp（C）</td>
+<td><span class="tag tag-other">C</span><span class="tag tag-other">性能</span></td>
+<td>将《塞尔达传说：旷野之息》Switch v1.9.0 静态重编译到 Windows / Linux</td>
+<td><span class="stars">+28</span></td>
+<td><a href="https://github.com/Revivedx/SavageWindRecomp">链接</a></td>
 </tr>
 <tr>
 <td>Leviidev/Husk（Java）</td>
@@ -264,7 +327,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 <td><a href="https://github.com/zhukunpenglinyutong/jetbrains-cc-gui">链接</a></td>
 </tr>
 </tbody></table>
-<p class="note">抓取失败榜单：Go（读取超时）、TypeScript（SSL 握手超时），本轮不收录该两榜条目，不编造补位；C 榜 vladelaina/BongoCat（+30★，非技术娱乐项目）未收。以上 Trending 项目多为连续在榜快照，今日★为实时变化值。</p>
+<p class="note">补抓说明：Go（读取超时）、TypeScript（SSL 握手超时）两榜首轮抓取失败，10:50 重跑后 7 榜全部成功，已按「各取当日新增★ Top 5、对综合日榜去重」补齐；C 榜 vladelaina/BongoCat（+30★，非技术娱乐项目）未收。以上 Trending 项目多为连续在榜快照，今日★为实时变化值。</p>
 <hr>
 </section>
 <section class="card "><h2>二、Hacker News 头条（front_page API，20 条取技术相关 13，分数为 API 实时值）</h2>
@@ -719,7 +782,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 </tr></thead><tbody>
 <tr>
 <td><span class="tag tag-ai">AI</span></td>
-<td>Google Gemini 4 代码被窃（HN 1513/747）、Marlin-4B 2.6 GB 115 tok/s（437）；Mureka V9.6、Snowflake 业务本体、语义漂移控制、Cisco×OpenAI AI 防御、从问数到自建 Agent（InfoQ 中文）；RAG 企业知识入库、Lightpanda 1.0、Bend 2、Netflix 一套基础设施多模型（InfoQ 英文）；Decepticon +2508★、agent-sprite-forge +2086★、Agent-Reach +1676★；ORIGIN-0、AlphaBrain 2.0、Agent L2→L3（微博）</td>
+<td>Google Gemini 4 代码被窃（HN 1513/747）、Marlin-4B 2.6 GB 115 tok/s（437）；Snowflake 业务本体、语义漂移控制、Cisco×OpenAI AI 防御、从问数到自建 Agent（InfoQ 中文）；RAG 企业知识入库、Lightpanda 1.0、Bend 2、Netflix 一套基础设施多模型（InfoQ 英文）；Decepticon +2508★、agent-sprite-forge +2086★、ARTEX +1666★、t3code +1526★、Agent-Reach +1676★；ORIGIN-0、AlphaBrain 2.0、Agent L2→L3（微博）</td>
 <td>HN / InfoQ / GitHub / 微博</td>
 </tr>
 <tr>
@@ -734,7 +797,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:4px 0}
 </tr>
 <tr>
 <td><span class="tag tag-java">Java</span></td>
-<td>InfoQ 中文 ML Kit Decisions API、JeecgBoot +28★、JetBrains Claude Code/Codex GUI 插件 +11★；leijuan 12-27 周报收 Structured Concurrency、Hardwood 1.1、Arconia 1.0、Java 24–28 AOT Cache、DCEVM 与后量子 TLS；InfoQ 英文 Java Trends Report 2026 与 12-28 Java News Roundup（前日已报）</td>
+<td>JeecgBoot +28★、JetBrains Claude Code/Codex GUI 插件 +11★；leijuan 12-27 周报收 Structured Concurrency、Hardwood 1.1、Arconia 1.0、Java 24–28 AOT Cache、DCEVM 与后量子 TLS；InfoQ 英文 Java Trends Report 2026 与 12-28 Java News Roundup（前日已报）</td>
 <td>InfoQ / GitHub / leijuan</td>
 </tr>
 <tr>
